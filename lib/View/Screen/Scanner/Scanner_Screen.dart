@@ -50,7 +50,7 @@ Widget _scanListShimmer({int count = 10}) {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(14),
               side: const BorderSide(
-                color: Color(0xff6A5C44),
+                color: Color(0xff7D766C),
                 width: 1.7,
               ),
             ),
@@ -59,7 +59,7 @@ Widget _scanListShimmer({int count = 10}) {
               decoration: BoxDecoration(
                 color: AppColors.bgColor,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: const Color(0xff6A5C44), width: 1.7),
+                border: Border.all(color: AppColors.borderColor),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -389,7 +389,7 @@ class _ScannerBodyState extends State<ScannerBody> {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
           side: BorderSide(
-            color: const Color(0xff6A5C44),
+            color: const Color(0xff7D766C),
             width: 1.7,
           ),
         ),
@@ -405,7 +405,7 @@ class _ScannerBodyState extends State<ScannerBody> {
             decoration: BoxDecoration(
               color: AppColors.bgColor,
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: const Color(0xff6A5C44),width: 1.7),
+              border: Border.all(color: AppColors.borderColor),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,

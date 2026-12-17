@@ -58,8 +58,8 @@ class AdminHomeScreen extends StatelessWidget {
                       color: Colors.transparent,
                       border: Border(
                         bottom: BorderSide(
-                          color: Color(0xFFCFC5B9),
-                          width: 2,
+                          color: Color(0xFFE8DFD4),
+                          width: 1,
                         ),
                       ),
                     ),
@@ -91,10 +91,9 @@ class AdminHomeScreen extends StatelessWidget {
                                   Text(
                                      adminHomeController.getTitle(adminHomeController.selectedBottomIndex.value),
                                    style: TextStyle(
-                                       fontWeight: FontWeight.w600,
-                                       letterSpacing: 0.4,
+                                       fontFamily: FontFamily.hanKenSemiBold,
                                        fontSize: 20,
-                                       color: Colors.black
+                                       color: AppColors.titleColor,
                                    ),
                                    ),
                               adminHomeController.selectedBottomIndex.value == 0
@@ -166,8 +165,8 @@ class _AdminFloatingBottomNav extends StatelessWidget {
   const _AdminFloatingBottomNav({required this.selectedIndex,    required this.onTap,
   });
 
-  static const Color _ink = Color(0xFF52452E);
-  static const Color _activeBg = Color(0xFFE5D9C5);
+  static const Color _ink = Color(0xFF4C463D);
+  static const Color _activeBg = Color(0xFF7D766C);
 
   @override
   Widget build(BuildContext context) {
@@ -185,10 +184,11 @@ class _AdminFloatingBottomNav extends StatelessWidget {
                 child: Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(40),
-                    color: Colors.white,
+                    color: const Color(0xFFF9F6F1),
+                    border: Border.all(color: const Color(0xFFE8DFD4)),
                     boxShadow: [
                       BoxShadow(
-                        color: _ink.withOpacity(0.50),
+                        color: _ink.withOpacity(0.14),
                         offset: const Offset(0, 8),
                         blurRadius: 10,
                         spreadRadius: 0,
@@ -274,7 +274,7 @@ class _AdminFloatingBottomNav extends StatelessWidget {
             Icon(
               icon,
               size: 22,
-              color: active ? _ink : _ink.withOpacity(0.70),
+              color: active ? const Color(0xFFF7F3EE) : _ink.withOpacity(0.70),
             ),
             const SizedBox(height: 3),
             Text(
@@ -283,7 +283,7 @@ class _AdminFloatingBottomNav extends StatelessWidget {
                 fontFamily: FontFamily.hanKenMedium,
                 fontSize: 11,
                 height: 1,
-                color: _ink,
+                color: active ? const Color(0xFFF7F3EE) : _ink,
               ),
             ),
           ],

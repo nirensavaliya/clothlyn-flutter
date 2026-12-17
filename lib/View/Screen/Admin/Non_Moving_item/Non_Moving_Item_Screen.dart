@@ -309,7 +309,7 @@ class _NonMovingCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.ringOuterColor, width: 1.7),
+        border: Border.all(color: AppColors.borderColor),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.06),
@@ -423,7 +423,7 @@ class _NonMovingCard extends StatelessWidget {
               ],
             ),
             const Gap(10),
-            const Divider(height: 2, color: Color(0xFFF1EEEA)),
+            const Divider(height: 2, color: Color(0xFFF9F6F1)),
             const Gap(10),
             Row(
               children: [

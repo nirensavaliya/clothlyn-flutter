@@ -439,7 +439,7 @@ class AlterScreen extends StatelessWidget {
               fontFamily: FontFamily.hanKenMedium,
               fontSize: 16,
               fontWeight: FontWeight.w500,
-              color: Color(0xFF616161),
+              color: Color(0xFF7D766C),
             ),
           ),
           Text(
@@ -468,8 +468,8 @@ class _AlterCard extends StatelessWidget {
     required this.onTap,
   });
 
-  static const Color _selectedBg = Color(0xFFE8DCC8);
-  static const Color _countBg = Color(0xFFF7F4F0);
+  static const Color _selectedBg = Color(0xFFEFE7DC);
+  static const Color _countBg = Color(0xFFF9F6F1);
 
   @override
   Widget build(BuildContext context) {
@@ -586,9 +586,9 @@ class _AlterCard extends StatelessWidget {
 //     required this.onTap,
 //   });
 //
-//   static const Color _borderBrown = Color(0xFF6A5C44);
-//   static const Color _selectedBg = Color(0xFFE8DCC8);
-//   static const Color _countBg = Color(0xFFF7F4F0);
+//   static const Color _borderBrown = Color(0xFF7D766C);
+//   static const Color _selectedBg = Color(0xFFEFE7DC);
+//   static const Color _countBg = Color(0xFFF9F6F1);
 //
 //   @override
 //   Widget build(BuildContext context) {

@@ -537,7 +537,7 @@ class AdminSalaryMasterScreen extends StatelessWidget {
                   fontFamily: FontFamily.hanKenMedium,
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
-                  color: Color(0xFF616161),
+                  color: Color(0xFF7D766C),
                 ),
               ),
             ),
@@ -614,7 +614,7 @@ class AdminSalaryMasterScreen extends StatelessWidget {
                   fontFamily: FontFamily.hanKenMedium,
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
-                  color: Color(0xFF616161),
+                  color: Color(0xFF7D766C),
                 ),
               ),
             ),
@@ -702,7 +702,7 @@ class _SalaryMasterCard extends StatelessWidget {
   });
 
   static const Color _netPayGreen = Color(0xFF1B7A3D);
-  static const Color _statBg = Color(0xFFF7F4F0);
+  static const Color _statBg = Color(0xFFF9F6F1);
 
   String _dash(String? v) {
     final t = (v ?? '').trim();
@@ -730,7 +730,7 @@ class _SalaryMasterCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.ringOuterColor, width: 1.7),
+        border: Border.all(color: AppColors.borderColor),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.06),
@@ -887,7 +887,7 @@ class _SalaryMasterCard extends StatelessWidget {
               ],
             ),
             const Gap(8),
-            const Divider(height: 2, color: Color(0xFFF1EEEA)),
+            const Divider(height: 2, color: Color(0xFFF9F6F1)),
             const Gap(8),
             Row(
               children: [

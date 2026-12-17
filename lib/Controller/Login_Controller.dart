@@ -60,6 +60,12 @@ class LoginController extends GetxController {
   RxBool showCompanyDropdown = false.obs;
   RxBool isLogoutLoading = false.obs;
 
+  /// Admin login for this client: password (mobile number + password) or OTP.
+  /// Comes from the client code check (`loginMethod`); missing = OTP (Sitaram).
+  RxBool usePassword = false.obs;
+  RxBool hidePassword = true.obs;
+  final TextEditingController adminPasswordController = TextEditingController();
+
   @override
   void onInit() {
     super.onInit();
@@ -69,6 +75,69 @@ class LoginController extends GetxController {
     } else {
       activeClientCode.value = defaultClientCode;
       GetStorageData.saveString(GetStorageData.companyCode, defaultClientCode);
+    }
+    refreshLoginMethod();
+  }
+
+  void _applyLoginMethod(dynamic body) {
+    final data = body is Map ? (body['data'] is Map ? body['data'] : body) : null;
+    usePassword.value = data is Map && data['loginMethod'] == 'password';
+    adminPasswordController.clear();
+  }
+
+  /// Ask the server how this client's admins log in.
+  Future<void> refreshLoginMethod() async {
+    try {
+      final response = await _apiService.getRequest("${ApiConstants.getClientByCode}$_clientCodeForAuth");
+      if (response.statusCode == 200) _applyLoginMethod(response.data);
+    } catch (_) {
+      usePassword.value = false;
+    }
+  }
+
+  /// Admin login with mobile number + password.
+  Future<void> loginWithPassword() async {
+    final mobile = employeeMobileNumberController.text.trim();
+    final password = adminPasswordController.text;
+    if (password.isEmpty) {
+      ToastWidget.showToastCustom("Password required", color: Colors.red);
+      return;
+    }
+    try {
+      isRequestOTP.value = true;
+      final response = await _apiService.postRequest(
+        ApiConstants.passwordLogin,
+        data: {
+          "phoneNumber": mobile,
+          "password": password,
+          "clientCode": _clientCodeForAuth,
+        },
+      );
+      if (response.statusCode == 200 && response.data != null) {
+        final savedClientCode = _clientCodeForAuth;
+        GetStorageData.clearAll();
+        final data = AdminModel.fromJson(response.data).data;
+        ToastWidget.showToastCustom("Login Successfully.", color: AppColors.greenColor);
+        await GetStorageData.saveString(GetStorageData.token, data.token);
+        await GetStorageData.saveString(GetStorageData.userId, data.id);
+        await GetStorageData.saveString(GetStorageData.userType, data.accountRole);
+        await GetStorageData.saveString(GetStorageData.loginData, jsonEncode(data.toJson()));
+        await GetStorageData.saveString(GetStorageData.isOtpVerified, "true");
+        await GetStorageData.saveString(GetStorageData.companyCode, savedClientCode);
+        adminPasswordController.clear();
+        Get.offAllNamed(AppRoutes.adminHomeScreen);
+      } else {
+        ToastWidget.showToastCustom(response.data?['message']?.toString() ?? "Login failed", color: Colors.red);
+      }
+    } catch (e) {
+      final msg = e.toString().replaceFirst('Exception: ', '');
+      if (msg.contains('logs in with OTP')) {
+        usePassword.value = false; // client was switched back to OTP
+      }
+      adminPasswordController.clear();
+      ToastWidget.showToastCustom(msg.isNotEmpty ? msg : "Login failed", color: Colors.red);
+    } finally {
+      isRequestOTP.value = false;
     }
   }
 
@@ -143,7 +212,7 @@ class LoginController extends GetxController {
     activeClientCode.value = defaultClientCode;
     GetStorageData.saveString(GetStorageData.companyCode, defaultClientCode);
     currentView.value =
-        returnToAdmin ? LoginViewState.employee : LoginViewState.mobile;
+        returnToAdmin ? LoginViewState.employee : LoginViewState.mobile;    refreshLoginMethod();
   }
 
   /// From Client Code sheet → always land on user (employee) mobile login.
@@ -160,6 +229,7 @@ class LoginController extends GetxController {
     activeClientCode.value = defaultClientCode;
     GetStorageData.saveString(GetStorageData.companyCode, defaultClientCode);
     currentView.value = LoginViewState.mobile;
+    refreshLoginMethod();
   }
 
   /// Verify client code (MD: multi-tenant), then return to mobile OTP sheet.
@@ -184,6 +254,7 @@ class LoginController extends GetxController {
       log("Response Data: ${response.data}");
 
       if (response.statusCode == 200) {
+        _applyLoginMethod(response.data);
         activeClientCode.value = code;
         employeeCode.value = code;
         await GetStorageData.saveString(GetStorageData.companyCode, code);
@@ -285,6 +356,11 @@ class LoginController extends GetxController {
     }
     disposeKeyboard(Get.context!);
 
+    if (usePassword.value) {
+      await loginWithPassword();
+      return;
+    }
+
     final mobile = employeeMobileNumberController.text.trim();
 
     try {
@@ -322,7 +398,13 @@ class LoginController extends GetxController {
         }
       }
     } catch (e) {
-      ToastWidget.showToastCustom(e.toString());
+      final msg = e.toString().replaceFirst('Exception: ', '');
+      if (msg.contains('mobile number and password')) {
+        usePassword.value = true;
+        ToastWidget.showToastCustom("Enter your password and tap Login", color: Colors.red);
+      } else {
+        ToastWidget.showToastCustom(msg);
+      }
     } finally {
       isRequestOTP.value = false;
     }

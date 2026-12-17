@@ -70,7 +70,7 @@ class CompanyReportScreen extends StatelessWidget {
                                 isDense: true,
                                 border:  OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(8),
-                                  borderSide: BorderSide(color: AppColors.floatingBtnColor, width: 1.5),
+                                  borderSide: BorderSide(color: AppColors.borderColor),
                                 ),
                                 enabledBorder:  OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(8),
@@ -263,7 +263,7 @@ class _BillingDateCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.ringOuterColor, width: 1.7),
+        border: Border.all(color: AppColors.borderColor),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.06),
@@ -311,7 +311,7 @@ class _BillingDateCard extends StatelessWidget {
               ],
             ),
             const Gap(4),
-            const Divider(height: 2, color: Color(0xFFF1EEEA)),
+            const Divider(height: 2, color: Color(0xFFF9F6F1)),
             const Gap(10),
             Row(
               children: [
@@ -371,7 +371,7 @@ class _ActionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: const Color(0xFFF7F4F0),
+      color: const Color(0xFFF9F6F1),
       borderRadius: BorderRadius.circular(10),
       child: InkWell(
         onTap: onTap,
@@ -456,8 +456,8 @@ class _ViewBillReportDialogState extends State<ViewBillReportDialog> {
     widget.controller.getViewByDate(widget.date);
   }
 
-  // static const Color _borderBrown = Color(0xFF6A5C44);
-  static const Color _tanBg = Color(0xFFE8DCC8);
+  // static const Color _borderBrown = Color(0xFF7D766C);
+  static const Color _tanBg = Color(0xFFEFE7DC);
 
   @override
   Widget build(BuildContext context) {
@@ -546,7 +546,7 @@ class _ViewBillReportDialogState extends State<ViewBillReportDialog> {
             ),
 
             const Gap(14),
-            const Divider(height: 1, color: Color(0xFFE8DCC8)),
+            const Divider(height: 1, color: Color(0xFFEFE7DC)),
             const Gap(12),
 
             /// BILL CARDS
@@ -662,7 +662,7 @@ class _ViewBillReportDialogState extends State<ViewBillReportDialog> {
                     onPressed: Get.back,
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 13),
-                      side: const BorderSide(color: Color(0xFFCFC5B9)),
+                      side: const BorderSide(color: Color(0xFFE8DFD4)),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -713,8 +713,8 @@ class _BillItemCard extends StatelessWidget {
 
   const _BillItemCard({required this.item});
 
-  static const Color _tanBg = Color(0xFFE8DCC8);
-  static const Color _statBg = Color(0xFFF7F4F0);
+  static const Color _tanBg = Color(0xFFEFE7DC);
+  static const Color _statBg = Color(0xFFF9F6F1);
   static const Color _netGreen = Color(0xFF1B7A3D);
 
   @override
@@ -725,7 +725,7 @@ class _BillItemCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.ringOuterColor, width: 1.4),
+        border: Border.all(color: AppColors.borderColor),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -773,7 +773,7 @@ class _BillItemCard extends StatelessWidget {
             ],
           ),
           const Gap(10),
-          const Divider(height: 1, color: Color(0xFFF1EEEA)),
+          const Divider(height: 1, color: Color(0xFFF9F6F1)),
           const Gap(8),
           Row(
             children: [
@@ -859,8 +859,8 @@ class _ChallanReportDialogState extends State<ChallanReportDialog> {
     widget.controller.getChallanByDate(widget.date);
   }
 
-  // static const Color _borderBrown = Color(0xFF6A5C44);
-  static const Color _tanBg = Color(0xFFE8DCC8);
+  // static const Color _borderBrown = Color(0xFF7D766C);
+  static const Color _tanBg = Color(0xFFEFE7DC);
 
   @override
   Widget build(BuildContext context) {
@@ -949,7 +949,7 @@ class _ChallanReportDialogState extends State<ChallanReportDialog> {
             ),
 
             const Gap(14),
-            const Divider(height: 1, color: Color(0xFFE8DCC8)),
+            const Divider(height: 1, color: Color(0xFFEFE7DC)),
             const Gap(12),
 
             /// CHALLAN CARDS
@@ -1071,7 +1071,7 @@ class _ChallanReportDialogState extends State<ChallanReportDialog> {
                     onPressed: Get.back,
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 13),
-                      side: const BorderSide(color: Color(0xFFCFC5B9)),
+                      side: const BorderSide(color: Color(0xFFE8DFD4)),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -1122,8 +1122,8 @@ class _ChallanItemCard extends StatelessWidget {
 
   const _ChallanItemCard({required this.item});
 
-  static const Color _tanBg = Color(0xFFE8DCC8);
-  static const Color _statBg = Color(0xFFF7F4F0);
+  static const Color _tanBg = Color(0xFFEFE7DC);
+  static const Color _statBg = Color(0xFFF9F6F1);
   static const Color _netGreen = Color(0xFF1B7A3D);
 
   String _dash(String? v) {
@@ -1139,7 +1139,7 @@ class _ChallanItemCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.ringOuterColor, width: 1.4),
+        border: Border.all(color: AppColors.borderColor),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1202,7 +1202,7 @@ class _ChallanItemCard extends StatelessWidget {
             ],
           ),
           const Gap(10),
-          const Divider(height: 1, color: Color(0xFFF1EEEA)),
+          const Divider(height: 1, color: Color(0xFFF9F6F1)),
           const Gap(8),
           Row(
             children: [

@@ -198,7 +198,7 @@ class _ForceUpdateDialog extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               Text(
-                'A new version is available. Please update to continue using Sitaram Clothing.',
+                'A new version is available. Please update to continue using Clothlyn.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: FontFamily.hanKenMedium,

@@ -177,7 +177,7 @@ class BarcodeDialog extends StatelessWidget {
                 fontFamily: FontFamily.hanKenMedium,
                 fontSize: 17,
                 fontWeight: FontWeight.w500,
-                color: Color(0xFF616161),
+                color: Color(0xFF7D766C),
               )),
           Text(value ?? "-",style: TextStyle(
             color: Colors.black,

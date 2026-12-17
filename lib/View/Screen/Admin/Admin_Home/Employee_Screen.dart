@@ -271,7 +271,7 @@ class _EmployeeScreenState extends State<EmployeeScreen> {
           () => Container(
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
-              color: const Color(0xFFEEE8DF),
+              color: const Color(0xFFEFE7DC),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
@@ -333,10 +333,10 @@ class _EmployeeCard extends StatelessWidget {
 
   const _EmployeeCard({required this.employee, required this.controller});
 
-  // static const Color _borderBrown = Color(0xFF6A5C44);
+  // static const Color _borderBrown = Color(0xFF7D766C);
   static const Color _activeGreen = Color(0xFF2E7D32);
   static const Color _activeGreenBg = Color(0xFFE8F5E9);
-  static const Color _inactiveBg = Color(0xFFEEE8DF);
+  static const Color _inactiveBg = Color(0xFFEFE7DC);
 
   String get _formattedDate {
     final d = employee.createdAt;
@@ -404,7 +404,7 @@ class _EmployeeCard extends StatelessWidget {
                     height: 44,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFE8DCC8),
+                      color: const Color(0xFFEFE7DC),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(
@@ -620,7 +620,7 @@ class _EmployeeCard extends StatelessWidget {
                 ],
               ),
               const Gap(12),
-              const Divider(height: 2, color: Color(0xFFF1EEEA)),
+              const Divider(height: 2, color: Color(0xFFF9F6F1)),
               const Gap(10),
               Row(
                 children: [
@@ -664,7 +664,7 @@ class _EmployeeCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8F5F0),
+        color: const Color(0xFFF9F6F1),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
@@ -780,7 +780,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                                 fontFamily: FontFamily.hanKenMedium,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w500,
-                                color: Color(0xFF616161),
+                                color: Color(0xFF7D766C),
                               ),
                               children: [
                                 TextSpan(text: " *", style: TextStyle(color: Colors.red))
@@ -820,7 +820,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                                 fontFamily: FontFamily.hanKenMedium,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w500,
-                                color: Color(0xFF616161),
+                                color: Color(0xFF7D766C),
                               ),
                               children: [
                                 TextSpan(text: " *", style: TextStyle(color: Colors.red))
@@ -860,7 +860,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                                 fontFamily: FontFamily.hanKenMedium,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w500,
-                                color: Color(0xFF616161),
+                                color: Color(0xFF7D766C),
                               ),
                               children: [
                                 TextSpan(text: " *", style: TextStyle(color: Colors.red))
@@ -895,7 +895,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                                 fontFamily: FontFamily.hanKenMedium,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w500,
-                                color: Color(0xFF616161),
+                                color: Color(0xFF7D766C),
                               ),
                               children: [
                                 TextSpan(text: " *", style: TextStyle(color: Colors.red))
@@ -928,7 +928,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                           fontFamily: FontFamily.hanKenMedium,
                           fontSize: 16,
                           fontWeight: FontWeight.w500,
-                          color: Color(0xFF616161),
+                          color: Color(0xFF7D766C),
                         ),
                         children: [
                           TextSpan(text: " *", style: TextStyle(color: Colors.red))
@@ -973,7 +973,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                         hintText: "Select Process",
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
-                          borderSide: BorderSide(color: AppColors.floatingBtnColor, width: 1.5),
+                          borderSide: BorderSide(color: AppColors.borderColor),
                         ),
 
                       ),
@@ -996,7 +996,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                                 fontFamily: FontFamily.hanKenMedium,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w500,
-                                color: Color(0xFF616161),
+                                color: Color(0xFF7D766C),
                               ),
                               children: [
                                 TextSpan(text: " *", style: TextStyle(color: Colors.red))
@@ -1040,7 +1040,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                                 fontFamily: FontFamily.hanKenMedium,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w500,
-                                color: Color(0xFF616161),
+                                color: Color(0xFF7D766C),
                               ),
                               children: [
                                 TextSpan(text: " *", style: TextStyle(color: Colors.red))
@@ -1159,7 +1159,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                               hintText: "Select Role",
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(8),
-                                borderSide: const BorderSide(color: AppColors.floatingBtnColor),
+                                borderSide: const BorderSide(color: AppColors.borderColor),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(8),
@@ -1194,7 +1194,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                                 fontFamily: FontFamily.hanKenMedium,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w500,
-                                color: Color(0xFF616161),
+                                color: Color(0xFF7D766C),
                               ),
                               children: [
                                 TextSpan(text: " *", style: TextStyle(color: Colors.red))
@@ -1233,7 +1233,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                               fontFamily: FontFamily.hanKenMedium,
                               fontSize: 16,
                               fontWeight: FontWeight.w500,
-                              color: Color(0xFF616161),
+                              color: Color(0xFF7D766C),
                             ),
                             children: [
                               TextSpan(text: " *", style: TextStyle(color: Colors.red))
@@ -1261,8 +1261,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(8),
                               borderSide: BorderSide(
-                                color: AppColors.floatingBtnColor,
-                                width: 1.5,
+                                color: AppColors.borderColor,
                               ),
                             ),
                           ),
@@ -1359,7 +1358,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                                 fontFamily: FontFamily.hanKenMedium,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w500,
-                                color: Color(0xFF616161),
+                                color: Color(0xFF7D766C),
                               ),
                               children: [
                                 TextSpan(text: " *", style: TextStyle(color: Colors.red))
@@ -1394,7 +1393,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                                 fontFamily: FontFamily.hanKenMedium,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w500,
-                                color: Color(0xFF616161),
+                                color: Color(0xFF7D766C),
                               ),
                               children: [
                                 TextSpan(text: " *", style: TextStyle(color: Colors.red))
@@ -1434,7 +1433,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                                 fontFamily: FontFamily.hanKenMedium,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w500,
-                                color: Color(0xFF616161),
+                                color: Color(0xFF7D766C),
                               ),
                               children: [
                                 TextSpan(text: " *", style: TextStyle(color: Colors.red))
@@ -1469,7 +1468,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                                 fontFamily: FontFamily.hanKenMedium,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w500,
-                                color: Color(0xFF616161),
+                                color: Color(0xFF7D766C),
                               ),
                               children: [
                                 TextSpan(text: " *", style: TextStyle(color: Colors.red))
@@ -1502,7 +1501,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                       fontFamily: FontFamily.hanKenMedium,
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
-                      color: Color(0xFF616161),
+                      color: Color(0xFF7D766C),
                     ),
                     children: [
                       TextSpan(text: " *", style: TextStyle(color: Colors.red))
@@ -1529,7 +1528,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                     fontFamily: FontFamily.hanKenMedium,
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFF616161),
+                    color: Color(0xFF7D766C),
                   ),
                 ),
                 Gap(8),
@@ -1778,7 +1777,7 @@ void employeeViewDialog(BuildContext context,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(5),
                         border: Border.all(
-                          color: Color(0xFFedeef3),
+                          color: Color(0xFFF9F6F1),
                           width: 3
                         )
                       ),
@@ -1864,7 +1863,7 @@ Widget _infoItem({
           fontFamily: FontFamily.hanKenBold,
           fontSize: 16,
           fontWeight: FontWeight.w500,
-          color: Color(0xFF616161),
+          color: Color(0xFF7D766C),
         ),
       ),
       const Gap(4),

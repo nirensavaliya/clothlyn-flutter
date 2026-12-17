@@ -35,7 +35,18 @@ class ApiService {
     _dio.interceptors.add(
       InterceptorsWrapper(
         onError: (error, handler) async {
-          if (error.response?.statusCode == 401) {
+          final body = error.response?.data;
+          final inactive = error.response?.statusCode == 403 &&
+              body is Map && body['code'] == 'CLIENT_INACTIVE';
+          if (inactive) {
+            // The company was deactivated (or its demo days ran out): log out now.
+            await GetStorageData.removeData(GetStorageData.token);
+            await GetStorageData.removeData(GetStorageData.userType);
+            await GetStorageData.removeData(GetStorageData.isOtpVerified);
+            Get.offAllNamed(AppRoutes.loginScreen);
+            Get.snackbar('Logged out', body['message']?.toString() ?? 'This company account is not active.',
+                snackPosition: SnackPosition.BOTTOM, duration: const Duration(seconds: 6));
+          } else if (error.response?.statusCode == 401) {
             print("⚠️ Token expired → Auto logout");
 
             await GetStorageData.removeData(GetStorageData.token);

@@ -297,7 +297,7 @@ class AdminSalaryPaidScreen extends StatelessWidget {
           style: TextStyle(
             fontFamily: FontFamily.hanKenSemiBold,
             fontSize: 14,
-            color: const Color(0xFF616161),
+            color: const Color(0xFF7D766C),
           ),
         ),
         const Gap(4),
@@ -508,7 +508,7 @@ class _SalaryPaidCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.ringOuterColor, width: 1.7),
+        border: Border.all(color: AppColors.borderColor),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.06),
@@ -631,7 +631,7 @@ class _SalaryPaidCard extends StatelessWidget {
               ],
             ),
             const Gap(10),
-            const Divider(height: 2, color: Color(0xFFF1EEEA)),
+            const Divider(height: 2, color: Color(0xFFF9F6F1)),
             const Gap(8),
             Row(
               children: [

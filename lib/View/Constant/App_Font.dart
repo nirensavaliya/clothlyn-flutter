@@ -1,18 +1,20 @@
+/// Same fonts as the website. Names are declared in pubspec.yaml.
 class FontFamily {
-  static String jost = "Jost";
-  static String jostBold = "Jost-Bold";
-  static String jostExtraBold = "Jost-ExtraBold";
-  static String jostItalic = "Jost-Italic";
-  static String jostLight = "Jost-Light";
-  static String jostMedium = "Jost-Medium";
-  static String jostSemiBold = "Jost-SemiBold";
-  static String guGi = "Gugi-Regular";
-  static String hanKenBold = "HankenGrotesk-Bold";
-  static String hanKenExtraBold = "HankenGrotesk-ExtraBold";
-  static String hanKenItalic = "HankenGrotesk-Italic";
-  static String hanKenLight = "HankenGrotesk-Light";
-  static String hanKenMedium = "HankenGrotesk-Medium";
-  static String hanKenSemiBold = "HankenGrotesk-SemiBold";
-  static String hanKenRegular = "HankenGrotesk-Regular";
-  static String hanKenBlack = "HankenGrotesk-Black";
+  static String jost = "PlusJakarta";
+  static String jostBold = "PlusJakarta-Bold";
+  static String jostExtraBold = "PlusJakarta-Bold";
+  static String jostItalic = "PlusJakarta";
+  static String jostLight = "PlusJakarta";
+  static String jostMedium = "PlusJakarta-Medium";
+  static String jostSemiBold = "PlusJakarta-SemiBold";
+  static String guGi = "PlusJakarta-Bold";
+  static String hanKenBold = "PlusJakarta-Bold";
+  static String hanKenExtraBold = "PlusJakarta-Bold";
+  static String hanKenItalic = "PlusJakarta";
+  static String hanKenLight = "PlusJakarta";
+  static String hanKenMedium = "PlusJakarta-Medium";
+  static String hanKenSemiBold = "PlusJakarta-SemiBold";
+  static String hanKenRegular = "PlusJakarta";
+  static String hanKenBlack = "PlusJakarta-Bold";
+  static String zenDots = "ZenDots";
 }

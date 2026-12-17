@@ -1,12 +1,15 @@
 class ApiConstants {
   // static const String baseUrl = "https://moccasin-alligator-549486.hostingersite.com/api/";
-  static const String baseUrl = "https://200.97.163.242.sslip.io/api/";
+  // Old Sitaram (Mongo) server: "https://200.97.163.242.sslip.io/api/"
+  static const String baseUrl = "https://clothlyn-api.200.97.163.242.sslip.io/api/";
 
   static const String appRelease = "app/release";
   static const String getClientByCode = "users/client/";
   static const String requestOTP = "users/request-otp";
   static const String login = "users/login";
   static const String employeeLogin = "users/user-login";
+  /// Admin login with mobile number + password (clients set to password login on the Clothlyn server).
+  static const String passwordLogin = "users/password-login";
 
   //admin
   static const String employees = "employees";

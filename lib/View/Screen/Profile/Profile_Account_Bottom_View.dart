@@ -7,14 +7,15 @@ import 'package:get/get.dart';
 import '../../../Controller/Login_Controller.dart';
 import '../../../Controller/Profile_Controller.dart';
 import '../../Common/Get_storage_data.dart';
+import 'Change_Password_Screen.dart';
 
 class ProfileAccountBottomView extends StatelessWidget {
   ProfileAccountBottomView({super.key});
 
   final LoginController loginController = Get.find<LoginController>();
 
-  static const Color _tanBg = Color(0xFFE8DCC8);
-  static const Color _borderTan = Color(0xFFE8DCC8);
+  static const Color _tanBg = Color(0xFFEFE7DC);
+  static const Color _borderTan = Color(0xFFEFE7DC);
   static const Color _logoutRed = Color(0xFFE53935);
 
   String _initials(String name) {
@@ -52,7 +53,7 @@ class ProfileAccountBottomView extends StatelessWidget {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFCFC5B9),
+                  color: const Color(0xFFE8DFD4),
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -205,6 +206,16 @@ class ProfileAccountBottomView extends StatelessWidget {
                         Get.toNamed(AppRoutes.userProfileScreen);
                       },
                     ),
+                    // admins only: workers sign in with their mobile number
+                    if ({'admin', 'superadmin'}.contains(GetStorageData.readString(GetStorageData.userType)?.toString().toLowerCase()))
+                      _MenuItem(
+                        icon: Icons.password_rounded,
+                        title: 'Change password',
+                        onTap: () {
+                          Navigator.pop(context);
+                          Get.to(() => const ChangePasswordScreen());
+                        },
+                      ),
                     _MenuItem(
                       icon: Icons.lock_outline_rounded,
                       title: 'Privacy',
@@ -297,7 +308,7 @@ class ProfileAccountBottomView extends StatelessWidget {
                         onPressed: () => Navigator.pop(context),
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 14),
-                          side: const BorderSide(color: Color(0xFFCFC5B9)),
+                          side: const BorderSide(color: Color(0xFFE8DFD4)),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
                           ),
@@ -391,7 +402,7 @@ class _MenuItem extends StatelessWidget {
     this.isDestructive = false,
   });
 
-  static const Color _tanBg = Color(0xFFE8DCC8);
+  static const Color _tanBg = Color(0xFFEFE7DC);
   static const Color _logoutRed = Color(0xFFE53935);
 
   @override
@@ -417,7 +428,7 @@ class _MenuItem extends StatelessWidget {
               border: Border.all(
                 color: isDestructive
                     ? _logoutRed.withValues(alpha: 0.25)
-                    : const Color(0xFFE8DCC8),
+                    : const Color(0xFFEFE7DC),
               ),
             ),
             child: Row(

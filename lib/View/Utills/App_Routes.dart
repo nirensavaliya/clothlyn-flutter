@@ -13,6 +13,8 @@ class AppRoutes{
   static const String productScreen = "/productScreen";
   static const String adminSalaryReportScreen = "/adminSalaryReportScreen";
   static const String nonMovingItemScreen = "/nonMovingItemScreen";
+  static const String stockScreen = "/stockScreen";
+  static const String dashboardScreen = "/dashboardScreen";
   static const String adminUPadReportScreen = "/adminUPadReportScreen";
   static const String productReportScreen = "/productReportScreen";
   static const String companiesScreen = "/companiesScreen";

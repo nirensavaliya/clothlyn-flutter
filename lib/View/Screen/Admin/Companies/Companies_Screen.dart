@@ -418,7 +418,7 @@ class _CompanyCard extends StatelessWidget {
 
   static const Color _activeGreen = Color(0xFF2E7D32);
   static const Color _activeGreenBg = Color(0xFFE8F5E9);
-  static const Color _inactiveBg = Color(0xFFEEE8DF);
+  static const Color _inactiveBg = Color(0xFFEFE7DC);
 
   @override
   Widget build(BuildContext context) {
@@ -548,7 +548,7 @@ class _CompanyCard extends StatelessWidget {
               ),
             ],
             const Gap(10),
-            const Divider(height: 2, color: Color(0xFFF1EEEA)),
+            const Divider(height: 2, color: Color(0xFFF9F6F1)),
             const Gap(8),
             Row(
               children: [

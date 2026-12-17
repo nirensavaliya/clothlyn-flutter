@@ -48,7 +48,7 @@ Widget _productListShimmer({int count = 6}) {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppColors.ringOuterColor, width: 1.7),
+            border: Border.all(color: AppColors.borderColor),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -81,7 +81,7 @@ Widget _productListShimmer({int count = 6}) {
                 ],
               ),
               const Gap(10),
-              const Divider(height: 2, color: Color(0xFFF1EEEA)),
+              const Divider(height: 2, color: Color(0xFFF9F6F1)),
               const Gap(10),
               Row(
                 children: [
@@ -130,9 +130,9 @@ void showProductStatusFilterDialog(
   BuildContext context,
   AddProductController controller,
 ) {
-  const selectedBg = Color(0xFFE8DCC8);
-  const selectedInk = Color(0xFF6A5C44);
-  const titleNavy = Color(0xFF1A2B4A);
+  const selectedBg = Color(0xFFEFE7DC);
+  const selectedInk = Color(0xFF7D766C);
+  const titleNavy = Color(0xFF2E241D);
 
   showDialog(
     context: context,
@@ -238,7 +238,7 @@ void showProductStatusFilterDialog(
             style: OutlinedButton.styleFrom(
               foregroundColor: AppColors.textColor,
               backgroundColor: Colors.white,
-              side: const BorderSide(color: Color(0xFFCFC5B9), width: 1.4),
+              side: const BorderSide(color: Color(0xFFE8DFD4), width: 1.4),
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(24),
@@ -284,10 +284,10 @@ class ProductListBody extends StatelessWidget {
     this.decorateBackground = true,
   });
 
-  static const Color _bgTop = Color(0xFFF8F9FF);
+  static const Color _bgTop = Color(0xFFF9F6F1);
   static const Color _bgBottom = Color(0xFFF4E0C1);
-  static const Color _navy = Color(0xFF1A2B4A);
-  static const Color _muted = Color(0xFF6B7280);
+  static const Color _navy = Color(0xFF2E241D);
+  static const Color _muted = Color(0xFF7D766C);
 
   @override
   Widget build(BuildContext context) {
@@ -319,7 +319,7 @@ class ProductListBody extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFCFC5B9)),
+                  border: Border.all(color: const Color(0xFFE8DFD4)),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.04),
@@ -352,22 +352,22 @@ class ProductListBody extends StatelessWidget {
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: BorderSide(
-                        color: Color(0xffA5A39E),
-                        width: 1.7,
+                        color: Color(0xFFE2D8CA),
+                        width: 1.2,
                       )
                     ),
                     enabledBorder:  OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                         borderSide: BorderSide(
-                          color: Color(0xffA5A39E),
-                          width: 1.7,
+                          color: Color(0xFFE2D8CA),
+                          width: 1.2,
                         )
                     ),
                     focusedBorder:  OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                         borderSide: BorderSide(
-                          color: Color(0xffA5A39E),
-                          width: 1.7,
+                          color: Color(0xFFE2D8CA),
+                          width: 1.2,
                         )
                     ),
                     contentPadding: const EdgeInsets.symmetric(
@@ -479,7 +479,7 @@ class ProductScreen extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFFF8F9FF), Color(0xFFF4E0C1)],
+          colors: [Color(0xFFF9F6F1), Color(0xFFF4E0C1)],
         ),
       ),
       child: Scaffold(
@@ -489,13 +489,13 @@ class ProductScreen extends StatelessWidget {
           scrolledUnderElevation: 0,
           surfaceTintColor: Colors.transparent,
           backgroundColor: Colors.white,
-          iconTheme: const IconThemeData(color: Color(0xFF1A2B4A)),
+          iconTheme: const IconThemeData(color: Color(0xFF2E241D)),
           title: Text(
             'Products',
             style: TextStyle(
               fontFamily: FontFamily.hanKenBold,
               fontWeight: FontWeight.w600,
-              color: const Color(0xFF1A2B4A),
+              color: const Color(0xFF2E241D),
             ),
           ),
           actions: [
@@ -629,8 +629,8 @@ class ProductCard extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: _isComplete ? _statusGreen :Color(0xff6A5C44),
-          width: 1.7
+          color: _isComplete ? _statusGreen : AppColors.borderColor,
+          width: 1.2
         ),
         boxShadow: [
           BoxShadow(
@@ -682,7 +682,7 @@ class ProductCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: _isComplete
                         ? _statusGreenBg
-                        : const Color(0xFFEEE8DF),
+                        : const Color(0xFFEFE7DC),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
@@ -692,7 +692,7 @@ class ProductCard extends StatelessWidget {
                       // fontWeight: FontWeight.w600,
                       fontSize: 13,
                       letterSpacing: 0.3,
-                      color: _isComplete ? _statusGreen : Color(0xff6A5C44),
+                      color: _isComplete ? _statusGreen : Color(0xff7D766C),
                     ),
                   ),
                 ),
@@ -718,7 +718,7 @@ class ProductCard extends StatelessWidget {
               ],
             ),
             const Gap(5),
-            const Divider(height: 2, color: Color(0xFFF1EEEA)),
+            const Divider(height: 2, color: Color(0xFFF9F6F1)),
             const Gap(5),
             Row(
               children: [
@@ -912,7 +912,7 @@ class ProductCard extends StatelessWidget {
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(5),
                               border: Border.all(
-                                color: const Color(0xFFedeef3),
+                                color: const Color(0xFFF9F6F1),
                                 width: 3,
                               ),
                             ),
@@ -1020,7 +1020,7 @@ class ProductCard extends StatelessWidget {
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(5),
                               border: Border.all(
-                                color: const Color(0xFFedeef3),
+                                color: const Color(0xFFF9F6F1),
                                 width: 3,
                               ),
                             ),
@@ -1138,7 +1138,7 @@ class ProductCard extends StatelessWidget {
             fontFamily: FontFamily.jostBold,
             fontSize: 16,
             fontWeight: FontWeight.w500,
-            color:  const Color(0xFF616161),
+            color:  const Color(0xFF7D766C),
           ),
         ),
         const Gap(4),

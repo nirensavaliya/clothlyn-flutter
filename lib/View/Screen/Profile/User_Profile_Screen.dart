@@ -15,7 +15,7 @@ class UserProfileScreen extends StatelessWidget {
 
   final UserProfileController controller = Get.put(UserProfileController());
 
-  static const Color _tanBg = Color(0xFFE8DCC8);
+  static const Color _tanBg = Color(0xFFEFE7DC);
 
   String _displayRole() {
     final userType = GetStorageData.readString(GetStorageData.userType);
@@ -200,7 +200,7 @@ class UserProfileScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.ringOuterColor, width: 1.7),
+        border: Border.all(color: AppColors.borderColor),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.06),
@@ -225,7 +225,7 @@ class UserProfileScreen extends StatelessWidget {
                               horizontal: 16,
                               vertical: 10,
                             ),
-                            side: const BorderSide(color: Color(0xFFCFC5B9)),
+                            side: const BorderSide(color: Color(0xFFE8DFD4)),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
                             ),
@@ -289,7 +289,7 @@ class UserProfileScreen extends StatelessWidget {
             decoration: BoxDecoration(
               color: _tanBg,
               borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: AppColors.ringOuterColor, width: 1.5),
+              border: Border.all(color: AppColors.borderColor),
             ),
             child: Text(
               getInitials(user),
@@ -338,7 +338,7 @@ class UserProfileScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.ringOuterColor, width: 1.5),
+        border: Border.all(color: AppColors.borderColor),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -370,7 +370,7 @@ class _ProfileInfoTile extends StatelessWidget {
     required this.value,
   });
 
-  static const Color _tanBg = Color(0xFFE8DCC8);
+  static const Color _tanBg = Color(0xFFEFE7DC);
 
   @override
   Widget build(BuildContext context) {
@@ -379,7 +379,7 @@ class _ProfileInfoTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.ringOuterColor, width: 1.5),
+        border: Border.all(color: AppColors.borderColor),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),

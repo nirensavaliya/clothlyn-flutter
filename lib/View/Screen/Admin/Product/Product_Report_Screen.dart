@@ -67,8 +67,7 @@ class ProductReportScreen extends StatelessWidget {
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                         borderSide: const BorderSide(
-                          color: AppColors.floatingBtnColor,
-                          width: 1.5,
+                          color: AppColors.borderColor,
                         ),
                       ),
                       enabledBorder: OutlineInputBorder(
@@ -161,7 +160,7 @@ class _ProductReportCard extends StatelessWidget {
 
   static const Color _completeGreen = Color(0xFF1B7A3D);
   static const Color _completeGreenBg = Color(0xFFE8F5E9);
-  static const Color _statBg = Color(0xFFF7F4F0);
+  static const Color _statBg = Color(0xFFF9F6F1);
 
   List<_ProcessStat> get _stats {
     if (processColumns.isNotEmpty) {
@@ -200,7 +199,7 @@ class _ProductReportCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.ringOuterColor, width: 1.7),
+        border: Border.all(color: AppColors.borderColor),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.06),
@@ -273,7 +272,7 @@ class _ProductReportCard extends StatelessWidget {
               }).toList(),
             ),
             const Gap(12),
-            const Divider(height: 2, color: Color(0xFFF1EEEA)),
+            const Divider(height: 2, color: Color(0xFFF9F6F1)),
             const Gap(8),
             Row(
               children: [

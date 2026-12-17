@@ -117,7 +117,7 @@ class HomeMenuTile extends StatelessWidget {
             color: Colors.white,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: const Color(0xFF6A5C44).withValues(alpha: 0.2),
+              color: const Color(0xFF7D766C).withValues(alpha: 0.2),
             ),
           ),
           child: Row(

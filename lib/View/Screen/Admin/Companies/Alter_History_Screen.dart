@@ -170,8 +170,8 @@ class _AlterHistoryCard extends StatelessWidget {
     this.dNo,
   });
 
-  static const Color _pillBg = Color(0xFFEEE8DF);
-  static const Color _countBg = Color(0xFFF7F4F0);
+  static const Color _pillBg = Color(0xFFEFE7DC);
+  static const Color _countBg = Color(0xFFF9F6F1);
 
   @override
   Widget build(BuildContext context) {
@@ -182,7 +182,7 @@ class _AlterHistoryCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.ringOuterColor, width: 1.7),
+        border: Border.all(color: AppColors.borderColor),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.06),
@@ -323,7 +323,7 @@ class _AlterHistoryCard extends StatelessWidget {
               ],
             ),
             const Gap(10),
-            const Divider(height: 2, color: Color(0xFFF1EEEA)),
+            const Divider(height: 2, color: Color(0xFFF9F6F1)),
             const Gap(8),
             Row(
               children: [

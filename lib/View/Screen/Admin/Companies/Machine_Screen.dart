@@ -330,7 +330,7 @@ class _MachineCard extends StatelessWidget {
     required this.onDelete,
   });
 
-  static const Color _iconBg = Color(0xFFE8DCC8);
+  static const Color _iconBg = Color(0xFFEFE7DC);
 
   @override
   Widget build(BuildContext context) {
@@ -339,7 +339,7 @@ class _MachineCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.ringOuterColor, width: 1.7),
+        border: Border.all(color: AppColors.borderColor),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.06),
@@ -518,7 +518,7 @@ void showAddMachineDialog(
                     fontFamily: FontFamily.hanKenMedium,
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFF616161),
+                    color: Color(0xFF7D766C),
                   ),
                   children: [
                     TextSpan(

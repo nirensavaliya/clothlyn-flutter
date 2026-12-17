@@ -181,7 +181,7 @@ class UpadReportScreen extends StatelessWidget {
           OutlinedButton(
             onPressed: controller.clearFilter,
             style: OutlinedButton.styleFrom(
-              side: const BorderSide(color: Color(0xFFCFC5B9)),
+              side: const BorderSide(color: Color(0xFFE8DFD4)),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
               ),
@@ -297,7 +297,7 @@ class _EmptyState extends StatelessWidget {
             height: 56,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: const Color(0xFFE8DCC8),
+              color: const Color(0xFFEFE7DC),
               borderRadius: BorderRadius.circular(14),
             ),
             child: Icon(
@@ -339,9 +339,9 @@ class _UpadReportCard extends StatelessWidget {
     required this.onDelete,
   });
 
-  static const Color _borderBrown = Color(0xFF6A5C44);
-  static const Color _statBg = Color(0xFFF7F4F0);
-  static const Color _pillBg = Color(0xFFEEE8DF);
+  static const Color _borderBrown = Color(0xFF7D766C);
+  static const Color _statBg = Color(0xFFF9F6F1);
+  static const Color _pillBg = Color(0xFFEFE7DC);
   static const Color _upadRed = Color(0xFFC62828);
   static const Color _netGreen = Color(0xFF1B7A3D);
 
@@ -439,7 +439,7 @@ class _UpadReportCard extends StatelessWidget {
               ],
             ),
             const Gap(10),
-            const Divider(height: 1, color: Color(0xFFF1EEEA)),
+            const Divider(height: 1, color: Color(0xFFF9F6F1)),
             const Gap(8),
             Row(
               children: [

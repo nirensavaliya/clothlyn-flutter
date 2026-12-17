@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:clothlyn/Service/Remote_Config_Service.dart';
+import 'package:clothlyn/View/Constant/App_Colors.dart';
+import 'package:clothlyn/View/Constant/App_Font.dart';
 import 'package:clothlyn/View/Utills/App_Routes.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -51,6 +53,20 @@ class MyApp extends StatelessWidget {
       child: GetMaterialApp(
         title: 'Clothlyn',
         debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          useMaterial3: true,
+          fontFamily: FontFamily.hanKenRegular,
+          scaffoldBackgroundColor: AppColors.bgCream,
+          colorScheme: ColorScheme.fromSeed(seedColor: AppColors.appBtnColor).copyWith(
+            primary: AppColors.appBtnColor,
+            secondary: AppColors.goldLine,
+            surface: const Color(0xFFF9F6F1),
+            onSurface: AppColors.titleColor,
+          ),
+          dialogTheme: const DialogThemeData(backgroundColor: Color(0xFFF9F6F1), surfaceTintColor: Colors.transparent),
+          bottomSheetTheme: const BottomSheetThemeData(backgroundColor: Color(0xFFF9F6F1), surfaceTintColor: Colors.transparent),
+          dividerColor: const Color(0xFFE8DFD4),
+        ),
         getPages: AppPages.routes,
         initialRoute: AppRoutes.splashScreen,
         // initialRoute: AppRoutes.adminHomeScreen,

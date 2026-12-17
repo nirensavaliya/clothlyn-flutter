@@ -45,6 +45,7 @@ dependencies:
   mobile_scanner: ^7.1.4
   gscankit: ^1.0.3
   pdf: ^3.11.3
+  archive: ^4.0.0
   printing: ^5.14.2
   path_provider: ^2.1.5
   open_filex: ^4.7.0
@@ -96,6 +97,33 @@ flutter:
   assets:
     - assets/fonts/
     - assets/images/
+
+  fonts:
+    - family: PlusJakarta
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-400.ttf
+          weight: 400
+        - asset: assets/fonts/PlusJakartaSans-500.ttf
+          weight: 500
+        - asset: assets/fonts/PlusJakartaSans-600.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans-700.ttf
+          weight: 700
+    - family: PlusJakarta-Medium
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-500.ttf
+          weight: 500
+    - family: PlusJakarta-SemiBold
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-600.ttf
+          weight: 600
+    - family: PlusJakarta-Bold
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-700.ttf
+          weight: 700
+    - family: ZenDots
+      fonts:
+        - asset: assets/fonts/ZenDots-Regular.ttf
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

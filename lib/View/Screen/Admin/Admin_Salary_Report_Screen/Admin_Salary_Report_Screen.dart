@@ -40,7 +40,7 @@ class AdminSalaryReportScreen extends StatelessWidget {
                   fontFamily: FontFamily.hanKenMedium,
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
-                  color: Color(0xFF616161),
+                  color: Color(0xFF7D766C),
                 ),
               ),
             ),
@@ -78,7 +78,7 @@ class AdminSalaryReportScreen extends StatelessWidget {
                   isDense: true,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: AppColors.floatingBtnColor, width: 1.5),
+                    borderSide: BorderSide(color: AppColors.borderColor),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
@@ -128,7 +128,7 @@ class AdminSalaryReportScreen extends StatelessWidget {
                   fontFamily: FontFamily.hanKenMedium,
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
-                  color: Color(0xFF616161),
+                  color: Color(0xFF7D766C),
                 ),
               ),
             ),
@@ -163,7 +163,7 @@ class AdminSalaryReportScreen extends StatelessWidget {
                   isDense: true,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: AppColors.floatingBtnColor, width: 1.5),
+                    borderSide: BorderSide(color: AppColors.borderColor),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
@@ -215,7 +215,7 @@ class AdminSalaryReportScreen extends StatelessWidget {
                   fontFamily: FontFamily.hanKenMedium,
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
-                  color: Color(0xFF616161),
+                  color: Color(0xFF7D766C),
                 ),
               ),
             ),
@@ -246,7 +246,7 @@ class AdminSalaryReportScreen extends StatelessWidget {
                   isDense: true,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: AppColors.floatingBtnColor, width: 1.5),
+                    borderSide: BorderSide(color: AppColors.borderColor),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
@@ -438,8 +438,8 @@ class SalaryReportListBody extends StatelessWidget {
     required this.onDownload,
   });
 
-  static const Color _navy = Color(0xFF1A2B4A);
-  // static const Color _muted = Color(0xFF6B7280);
+  static const Color _navy = Color(0xFF2E241D);
+  // static const Color _muted = Color(0xFF7D766C);
   static const Color _netPayGreen = Color(0xFF1B7A3D);
 
   @override
@@ -618,7 +618,7 @@ class _SummaryCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFCFC5B9)),
+        border: Border.all(color: const Color(0xFFE8DFD4)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
@@ -633,7 +633,7 @@ class _SummaryCard extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: const Color(0xFFE8DCC8),
+              color: const Color(0xFFEFE7DC),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(icon, size: 20, color: AppColors.accentBrown),
@@ -658,7 +658,7 @@ class _SummaryCard extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: FontFamily.hanKenBold,
                     fontSize: 16,
-                    color: valueColor ?? const Color(0xFF1A2B4A),
+                    color: valueColor ?? const Color(0xFF2E241D),
                   ),
                 ),
               ],
@@ -675,10 +675,10 @@ class SalaryReportCard extends StatelessWidget {
 
   const SalaryReportCard({super.key, required this.item});
 
-  // static const Color _borderBrown = Color(0xFF6A5C44);
+  // static const Color _borderBrown = Color(0xFF7D766C);
   static const Color _netPayGreen = Color(0xFF1B7A3D);
-  static const Color _pillBg = Color(0xFFEEE8DF);
-  static const Color _statBg = Color(0xFFF7F4F0);
+  static const Color _pillBg = Color(0xFFEFE7DC);
+  static const Color _statBg = Color(0xFFF9F6F1);
 
   String get _employeeName {
     final first = (item.user?.firstName ?? '').trim();
@@ -713,7 +713,7 @@ class SalaryReportCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.ringOuterColor, width: 1.7),
+        border: Border.all(color: AppColors.borderColor),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.06),
@@ -787,7 +787,7 @@ class SalaryReportCard extends StatelessWidget {
               ),
             ),
             const Gap(10),
-            const Divider(height: 2, color: Color(0xFFF1EEEA)),
+            const Divider(height: 2, color: Color(0xFFF9F6F1)),
             const Gap(10),
             Row(
               children: [

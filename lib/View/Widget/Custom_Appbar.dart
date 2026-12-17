@@ -23,8 +23,8 @@ PreferredSizeWidget commonAppBar({
             color: Colors.transparent,
             border: Border(
               bottom: BorderSide(
-                color: Color(0xFFCFC5B9),
-                width: 2,
+                color: Color(0xFFE8DFD4),
+                width: 1,
               ),
             ),
           ),
@@ -50,7 +50,7 @@ PreferredSizeWidget commonAppBar({
                       style: TextStyle(
                         fontFamily: FontFamily.hanKenSemiBold,
                         fontSize: 20,
-                        color: Colors.black,
+                        color: AppColors.titleColor,
                       ),
                     ),
                     actions ?? const SizedBox(width: 40),

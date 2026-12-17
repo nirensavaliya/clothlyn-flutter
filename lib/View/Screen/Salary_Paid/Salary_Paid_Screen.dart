@@ -184,7 +184,7 @@ class SalaryPaidScreen extends StatelessWidget {
           OutlinedButton(
             onPressed: controller.clearFilter,
             style: OutlinedButton.styleFrom(
-              side: const BorderSide(color: Color(0xFFCFC5B9)),
+              side: const BorderSide(color: Color(0xFFE8DFD4)),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
               ),
@@ -300,7 +300,7 @@ class _EmptyState extends StatelessWidget {
             height: 56,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: const Color(0xFFE8DCC8),
+              color: const Color(0xFFEFE7DC),
               borderRadius: BorderRadius.circular(14),
             ),
             child: Icon(
@@ -343,8 +343,8 @@ class _SalaryPaidCard extends StatelessWidget {
   });
 
   static const Color _netGreen = Color(0xFF1B7A3D);
-  static const Color _statBg = Color(0xFFF7F4F0);
-  static const Color _pillBg = Color(0xFFEEE8DF);
+  static const Color _statBg = Color(0xFFF9F6F1);
+  static const Color _pillBg = Color(0xFFEFE7DC);
 
   @override
   Widget build(BuildContext context) {
@@ -358,7 +358,7 @@ class _SalaryPaidCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.ringOuterColor, width: 1.5),
+        border: Border.all(color: AppColors.borderColor),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -417,7 +417,7 @@ class _SalaryPaidCard extends StatelessWidget {
               ],
             ),
             const Gap(5),
-            const Divider(height: 1, color: Color(0xFFF1EEEA)),
+            const Divider(height: 1, color: Color(0xFFF9F6F1)),
             const Gap(8),
             Row(
               children: [

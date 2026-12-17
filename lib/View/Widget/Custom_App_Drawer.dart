@@ -9,6 +9,7 @@ import '../../Controller/Admin_Home_Controller.dart';
 import '../../Controller/Login_Controller.dart';
 import '../Common/Get_storage_data.dart';
 import '../Screen/Profile/Profile_Account_Bottom_View.dart';
+import '../../Controller/Stock_Controller.dart';
 
 class AppDrawer extends StatelessWidget {
   AppDrawer({super.key});
@@ -16,9 +17,10 @@ class AppDrawer extends StatelessWidget {
   final AdminHomeController controller = Get.put(AdminHomeController());
   final LoginController loginController = Get.find<LoginController>();
 
-  static const Color _drawerBg = Color(0xFFF9FAFF);
-  static const Color _selectedBg = Color(0xFFD6C7B9);
-  static const Color _logoutRed = Color(0xFFE53935);
+  static const Color _drawerBg = Color(0xFF7D766C);
+  static const Color _selectedBg = Color(0xFFF7F3EE);
+  static const Color _onDrawer = Color(0xFFF7F3EE);
+  static const Color _logoutRed = _onDrawer;
 
   String _displayName() {
     final loginDataString =
@@ -33,6 +35,14 @@ class AppDrawer extends StatelessWidget {
     final lastName = jsonData['lastName']?.toString() ?? '';
     final fullName = '$firstName $lastName'.trim();
     return fullName.isNotEmpty ? fullName : 'Admin';
+  }
+
+  /// The logged-in client's name (from the login response).
+  String _companyName() {
+    final raw = GetStorageData.readString(GetStorageData.loginData);
+    if (raw == null || raw.isEmpty) return 'Clothlyn';
+    final name = (jsonDecode(raw) as Map<String, dynamic>)['company']?.toString().trim() ?? '';
+    return name.isNotEmpty ? name : 'Clothlyn';
   }
 
   String _displayRole() {
@@ -68,9 +78,9 @@ class AppDrawer extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        'Sitaram Cloth',
+                        _companyName(),
                         style: TextStyle(
-                          color: AppColors.accentBrown,
+                          color: _onDrawer,
                           fontSize: 20,
                           fontFamily: FontFamily.hanKenBold,
                           fontWeight: FontWeight.w700,
@@ -80,7 +90,7 @@ class AppDrawer extends StatelessWidget {
                     IconButton(
                       onPressed: Get.back,
                       icon: const Icon(Icons.close),
-                      color: AppColors.accentBrown,
+                      color: _onDrawer,
                       splashRadius: 22,
                     ),
                   ],
@@ -156,6 +166,31 @@ class AppDrawer extends StatelessWidget {
                   children: [
 
                     _drawerItem(
+                      icon: Icons.dashboard_outlined,
+                      title: 'Dashboard',
+                      onTap: () {
+                        Get.back();
+                        Get.toNamed(AppRoutes.dashboardScreen);
+                      },
+                      isSelected: false,
+                    ),
+                    // Stock: only when the super admin turned the module on for this company
+                    Builder(builder: (_) {
+                      StockFeature.load();
+                      return Obx(() => StockFeature.enabled.value
+                          ? _drawerItem(
+                              icon: Icons.inventory_2_outlined,
+                              title: 'Stock',
+                              onTap: () {
+                                Get.back();
+                                Get.toNamed(AppRoutes.stockScreen);
+                              },
+                              isSelected: false,
+                            )
+                          : const SizedBox.shrink());
+                    }),
+                    _section('PRODUCTION'),
+                    _drawerItem(
                       icon: Icons.widgets_outlined,
                       title: 'Non Moving Item',
                       onTap: () {
@@ -200,6 +235,7 @@ class AppDrawer extends StatelessWidget {
                       },
                       isSelected: controller.selectedIndex.value == 6,
                     ),
+                    _section('SALARY'),
                     _drawerItem(
                       icon: Icons.attach_money_outlined,
                       title: 'Salary Paid',
@@ -218,6 +254,7 @@ class AppDrawer extends StatelessWidget {
                       },
                       isSelected: controller.selectedIndex.value == 8,
                     ),
+                    _section('MANAGE'),
                     if (!isAdmin) ...[
                       _drawerItem(
                         icon: Icons.design_services_outlined,
@@ -363,7 +400,7 @@ class AppDrawer extends StatelessWidget {
                 ),
               ),
               const Divider(
-                color: Color(0xFFE5E7EB),
+                color: Color(0x33F7F3EE),
                 height: 1,
                 thickness: 1,
               ),
@@ -406,6 +443,19 @@ class AppDrawer extends StatelessWidget {
     );
   }
 
+  Widget _section(String label) => Padding(
+        padding: const EdgeInsets.fromLTRB(14, 14, 14, 4),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: _onDrawer.withValues(alpha: 0.6),
+            fontSize: 11,
+            letterSpacing: 1.4,
+            fontFamily: FontFamily.hanKenSemiBold,
+          ),
+        ),
+      );
+
   Widget _drawerItem({
     required IconData icon,
     required String title,
@@ -413,8 +463,7 @@ class AppDrawer extends StatelessWidget {
     IconData? trailing,
     required void Function() onTap,
   }) {
-    final Color itemColor =
-        isSelected ? AppColors.titleColor : AppColors.textColor;
+    final Color itemColor = isSelected ? AppColors.titleColor : _onDrawer;
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),

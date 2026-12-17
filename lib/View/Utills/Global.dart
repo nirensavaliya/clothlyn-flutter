@@ -1,3 +1,4 @@
+import '../Widget/Brand.dart';
 import 'dart:io';
 import 'dart:ui';
 
@@ -146,61 +147,6 @@ Widget infoItem({
 class FigmaBackgroundBlur extends StatelessWidget {
   const FigmaBackgroundBlur({super.key});
 
-  /// Figma: Background+Blur — 353×353, #6A5C44 @ 25%, layer blur 80
-  static const Color _blob = Color(0xFF6A5C44);
-  static const double _size = 353;
-  static const double _opacity = 0.25;
-  static const double _blur = 80;
-
   @override
-  Widget build(BuildContext context) {
-    return IgnorePointer(
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Positioned(
-            top: -120,
-            left: -80,
-            child: _circle(),
-          ),
-          Positioned(
-            top: -40,
-            right: -100,
-            child: _circle(),
-          ),
-          Positioned(
-            top: 220,
-            left: -160,
-            child: _circle(),
-          ),
-          Positioned(
-            top: 280,
-            right: -140,
-            child: _circle(),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _circle() {
-    const pad = _blur;
-    return ImageFiltered(
-      imageFilter: ImageFilter.blur(sigmaX: _blur, sigmaY: _blur),
-      child: Container(
-        width: _size + pad * 2,
-        height: _size + pad * 2,
-        alignment: Alignment.center,
-        color: Colors.transparent,
-        child: Container(
-          width: _size,
-          height: _size,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: _blob.withValues(alpha: _opacity),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => const IgnorePointer(child: PageBackground(opacity: 0.22));
 }

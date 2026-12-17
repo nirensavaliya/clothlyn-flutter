@@ -167,7 +167,7 @@ class AdminScreen extends StatelessWidget {
                                    fontFamily: FontFamily.hanKenMedium,
                                    fontSize: 16,
                                    fontWeight: FontWeight.w500,
-                                   color: Color(0xFF616161),
+                                   color: Color(0xFF7D766C),
                                  ),
                                  children: [
                                    TextSpan(text: " *", style: TextStyle(color: Colors.red))
@@ -202,7 +202,7 @@ class AdminScreen extends StatelessWidget {
                                    fontFamily: FontFamily.hanKenMedium,
                                    fontSize: 16,
                                    fontWeight: FontWeight.w500,
-                                   color: Color(0xFF616161),
+                                   color: Color(0xFF7D766C),
                                  ),
                                  children: [
                                    TextSpan(text: " *", style: TextStyle(color: Colors.red))
@@ -520,10 +520,10 @@ class _AdminCard extends StatelessWidget {
     required this.onDelete,
   });
 
-  // static const Color _borderBrown = Color(0xFF6A5C44);
+  // static const Color _borderBrown = Color(0xFF7D766C);
   static const Color _activeGreen = Color(0xFF2E7D32);
   static const Color _activeGreenBg = Color(0xFFE8F5E9);
-  static const Color _inactiveBg = Color(0xFFEEE8DF);
+  static const Color _inactiveBg = Color(0xFFEFE7DC);
 
   String get _initials {
     final name = item.username.trim();
@@ -582,7 +582,7 @@ class _AdminCard extends StatelessWidget {
                   height: 44,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE8DCC8),
+                    color: const Color(0xFFEFE7DC),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
@@ -694,7 +694,7 @@ class _AdminCard extends StatelessWidget {
               ],
             ),
             const Gap(12),
-            const Divider(height: 2, color: Color(0xFFF1EEEA)),
+            const Divider(height: 2, color: Color(0xFFF9F6F1)),
             const Gap(10),
             Row(
               children: [
@@ -743,7 +743,7 @@ class _AdminCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8F5F0),
+        color: const Color(0xFFF9F6F1),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(

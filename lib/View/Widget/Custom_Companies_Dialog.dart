@@ -128,7 +128,7 @@ class CustomCompaniesDialog extends StatelessWidget {
                               fontFamily: FontFamily.hanKenMedium,
                               fontSize: 16,
                               fontWeight: FontWeight.w500,
-                              color: Color(0xFF616161),
+                              color: Color(0xFF7D766C),
                             ),
                             // children: [
                             //   TextSpan(text: " *", style: TextStyle(color: Colors.red))
@@ -161,7 +161,7 @@ class CustomCompaniesDialog extends StatelessWidget {
                             isDense: true,
                             border:  OutlineInputBorder(
                               borderRadius: BorderRadius.circular(8),
-                              borderSide: BorderSide(color: AppColors.floatingBtnColor, width: 1.5),
+                              borderSide: BorderSide(color: AppColors.borderColor),
                             ),
                             enabledBorder:  OutlineInputBorder(
                               borderRadius: BorderRadius.circular(8),

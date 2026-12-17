@@ -53,6 +53,10 @@ import '../Screen/Scanner/Scanner_Screen.dart';
 import '../Screen/Splash/Splash_Screen.dart';
 import '../Screen/Upad_Report/Upad_Report_Screen.dart';
 import 'App_Routes.dart';
+import '../Screen/Admin/Stock/Stock_Screen.dart';
+import '../Screen/Admin/Dashboard/Dashboard_Screen.dart';
+import '../../Controller/Dashboard_Controller.dart';
+import '../../Controller/Stock_Controller.dart';
 
 class AppPages {
   static final routes = [
@@ -109,6 +113,20 @@ class AppPages {
       page: () => AdminSalaryReportScreen(),
       binding: BindingsBuilder(() {
         Get.lazyPut<AdminSalaryReportController>(() => AdminSalaryReportController(),fenix: true);
+      }),
+    ),
+    GetPage(
+      name: AppRoutes.dashboardScreen,
+      page: () => DashboardScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut<DashboardController>(() => DashboardController(), fenix: true);
+      }),
+    ),
+    GetPage(
+      name: AppRoutes.stockScreen,
+      page: () => StockScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut<StockController>(() => StockController(), fenix: true);
       }),
     ),
     GetPage(

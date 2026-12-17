@@ -161,7 +161,7 @@ class _RejectCard extends StatelessWidget {
     required this.rejectPic,
   });
 
-  static const Color _countBg = Color(0xFFF7F4F0);
+  static const Color _countBg = Color(0xFFF9F6F1);
   static const Color _rejectRed = Color(0xFFC62828);
   static const Color _rejectRedBg = Color(0xFFFFEBEE);
 
@@ -172,7 +172,7 @@ class _RejectCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.ringOuterColor, width: 1.7),
+        border: Border.all(color: AppColors.borderColor),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.06),

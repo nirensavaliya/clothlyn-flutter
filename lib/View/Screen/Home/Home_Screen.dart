@@ -60,7 +60,7 @@ class HomeScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: Colors.white,
-                  border: Border.all(color: const Color(0xFFCFC5B9)),
+                  border: Border.all(color: const Color(0xFFE8DFD4)),
                 ),
                 child: const Icon(
                   Icons.person_outline_rounded,
@@ -189,7 +189,7 @@ class _CompactWelcome extends StatelessWidget {
             height: 40,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: const Color(0xFFE8DCC8),
+              color: const Color(0xFFEFE7DC),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Text(

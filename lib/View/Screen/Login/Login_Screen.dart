@@ -3,6 +3,7 @@ import 'package:clothlyn/View/Constant/App_Font.dart';
 import 'package:clothlyn/View/Constant/App_Images.dart';
 import 'package:clothlyn/View/Widget/Custom_Spin_Loader.dart';
 import 'package:flutter/material.dart';
+import '../../Widget/Brand.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:pinput/pinput.dart';
@@ -28,81 +29,32 @@ class LoginScreen extends StatelessWidget {
           fit: StackFit.expand,
           clipBehavior: Clip.none,
           children: [
-            const Positioned.fill(
-              child: ColoredBox(color: AppColors.bgCream),
-            ),
-
-            Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: MediaQuery.sizeOf(context).height * 0.38,
-              child: Image.asset(
-                AppImages.imgLoginBg,
-                fit: BoxFit.cover,
-                alignment: Alignment.topCenter,
-              ),
-            ),
-
-            Positioned(
-              top: 86,
-              left: 0,
-              right: 0,
-              child: Center(
-                child: Container(
-                  width: 194,
-                  padding: const EdgeInsets.fromLTRB(12, 14, 12, 18),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.96),
-                    borderRadius: BorderRadius.circular(28),
-                    // boxShadow: [
-                    //   BoxShadow(
-                    //     color: Colors.black.withOpacity(0.08),
-                    //     blurRadius: 20,
-                    //     offset: const Offset(0, 5),
-                    //   ),
-                    // ],
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Image.asset(
-                        AppImages.imgTempAppLogo,
-                        width: 112,
-                        height: 112,
-                        fit: BoxFit.contain,
-                      ),
-                      const SizedBox(height: 10),
-                      Text(
-                        'Clothlyn',
-                        style: TextStyle(
-                          fontSize: 25,
-                          fontFamily: FontFamily.guGi,
-                          color: const Color(0xFF10233E),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: SafeArea(
-                child: SingleChildScrollView(
-                  reverse: true,
-                  padding: const EdgeInsets.only(top: 330, bottom: 0),
-                  child: Obx(() {
+            const Positioned.fill(child: PageBackground()),
+            SafeArea(
+              child: LayoutBuilder(
+                builder: (context, box) => SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: box.maxHeight),
+                    // logo and card in the middle, "Powered by" at the very bottom
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const SizedBox(height: 24),
+                        Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                        Center(child: Image.asset(AppImages.logo, width: 170)),
+                        const SizedBox(height: 34),
+                        Obx(() {
                   if (controller.isEmployeeFlowCompleted.value) {
                     if(!controller.isOtpSentForEmployeeFlow.value){
                       // Show Post-Employee Login Screen
                       return Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 0),
+                        margin: const EdgeInsets.symmetric(horizontal: 20),
                         padding: const EdgeInsets.all(24),
                         decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.only(topLeft: Radius.circular(35),topRight: Radius.circular(35)),
+                          color: const Color(0xFFF9F6F1),
+                          borderRadius: BorderRadius.circular(24),
+                          border: Border.all(color: const Color(0xFFE8DFD4)),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withOpacity(0.08),
@@ -121,7 +73,7 @@ class LoginScreen extends StatelessWidget {
                                   "Welcome Back, Admin",
                                   style: TextStyle(
                                     fontSize: 24,
-                                    color: Color(0xff0B1C30),
+                                    color: Color(0xff2E241D),
                                     fontFamily: FontFamily.hanKenBold,
                                   ),
                                 ),
@@ -182,6 +134,41 @@ class LoginScreen extends StatelessWidget {
                                   hintText: 'Enter mobile number',
                                 ),
                               ),
+                              Obx(() => controller.usePassword.value
+                                  ? Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Gap(16),
+                                        Text(
+                                          'Password*',
+                                          style: TextStyle(fontSize: 14, fontFamily: FontFamily.hanKenBold),
+                                        ),
+                                        Gap(8),
+                                        CommonTextField(
+                                          isTitle: false,
+                                          controller: controller.adminPasswordController,
+                                          borderRadius: 8,
+                                          obscureText: controller.hidePassword.value,
+                                          textInputType: TextInputType.visiblePassword,
+                                          hintText: 'Enter password',
+                                          suffix: IconButton(
+                                            icon: Icon(
+                                              controller.hidePassword.value ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                                              color: AppColors.textColor,
+                                            ),
+                                            onPressed: () => controller.hidePassword.value = !controller.hidePassword.value,
+                                          ),
+                                          validator: (value) =>
+                                              (value == null || value.isEmpty) ? 'Password is required' : null,
+                                        ),
+                                        Gap(6),
+                                        Text(
+                                          'Forgot password? Ask your admin or Clothlyn support.',
+                                          style: TextStyle(fontSize: 12, fontFamily: FontFamily.hanKenMedium, color: AppColors.textColor),
+                                        ),
+                                      ],
+                                    )
+                                  : const SizedBox.shrink()),
                               Gap(40),
 
                               Row(
@@ -293,11 +280,12 @@ class LoginScreen extends StatelessWidget {
                     }
 
                     return Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 0),
+                      margin: const EdgeInsets.symmetric(horizontal: 20),
                       padding: const EdgeInsets.all(24),
                       decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.only(topLeft: Radius.circular(35),topRight: Radius.circular(35)),
+                        color: const Color(0xFFF9F6F1),
+                        borderRadius: BorderRadius.circular(24),
+                          border: Border.all(color: const Color(0xFFE8DFD4)),
 
                         boxShadow: [
                           BoxShadow(
@@ -486,11 +474,12 @@ class LoginScreen extends StatelessWidget {
                   }
                   if (controller.isEmployeeView.value) {
                     return Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 0),
+                      margin: const EdgeInsets.symmetric(horizontal: 20),
                       padding: const EdgeInsets.all(24),
                       decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.only(topLeft: Radius.circular(35),topRight: Radius.circular(35)),
+                        color: const Color(0xFFF9F6F1),
+                        borderRadius: BorderRadius.circular(24),
+                          border: Border.all(color: const Color(0xFFE8DFD4)),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withOpacity(0.08),
@@ -510,7 +499,7 @@ class LoginScreen extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 24,
                                   fontFamily: FontFamily.hanKenBold,
-                                  color: Color(0xff0B1C30)
+                                  color: Color(0xff2E241D)
                                 ),
                               ),
                             ),
@@ -569,6 +558,41 @@ class LoginScreen extends StatelessWidget {
                                 hintText: 'Enter mobile number',
                               ),
                             ),
+                            Obx(() => controller.usePassword.value
+                                ? Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Gap(16),
+                                      Text(
+                                        'Password*',
+                                        style: TextStyle(fontSize: 14, fontFamily: FontFamily.hanKenBold),
+                                      ),
+                                      Gap(8),
+                                      CommonTextField(
+                                        isTitle: false,
+                                        controller: controller.adminPasswordController,
+                                        borderRadius: 8,
+                                        obscureText: controller.hidePassword.value,
+                                        textInputType: TextInputType.visiblePassword,
+                                        hintText: 'Enter password',
+                                        suffix: IconButton(
+                                          icon: Icon(
+                                            controller.hidePassword.value ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                                            color: AppColors.textColor,
+                                          ),
+                                          onPressed: () => controller.hidePassword.value = !controller.hidePassword.value,
+                                        ),
+                                        validator: (value) =>
+                                            (value == null || value.isEmpty) ? 'Password is required' : null,
+                                      ),
+                                      Gap(6),
+                                      Text(
+                                        'Forgot password? Ask your admin or Clothlyn support.',
+                                        style: TextStyle(fontSize: 12, fontFamily: FontFamily.hanKenMedium, color: AppColors.textColor),
+                                      ),
+                                    ],
+                                  )
+                                : const SizedBox.shrink()),
                             Gap(40),
                             Stack(
                               clipBehavior: Clip.none,
@@ -656,14 +680,12 @@ class LoginScreen extends StatelessWidget {
 
                   if (controller.showOtherClientLogin.value) {
                     return Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 0),
+                      margin: const EdgeInsets.symmetric(horizontal: 20),
                       padding: const EdgeInsets.all(24),
                       decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(35),
-                          topRight: Radius.circular(35),
-                        ),
+                        color: const Color(0xFFF9F6F1),
+                        borderRadius: BorderRadius.circular(24),
+                          border: Border.all(color: const Color(0xFFE8DFD4)),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withOpacity(0.08),
@@ -683,7 +705,7 @@ class LoginScreen extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 20,
                                   fontFamily: FontFamily.hanKenBold,
-                                  color: const Color(0xff0B1C30),
+                                  color: const Color(0xff2E241D),
                                 ),
                               ),
                             ),
@@ -841,11 +863,12 @@ class LoginScreen extends StatelessWidget {
 
                   if (controller.isOtpSent.value) {
                     return Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 0),
+                      margin: const EdgeInsets.symmetric(horizontal: 20),
                       padding: const EdgeInsets.all(24),
                       decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.only(topLeft: Radius.circular(35),topRight: Radius.circular(35)),
+                        color: const Color(0xFFF9F6F1),
+                        borderRadius: BorderRadius.circular(24),
+                          border: Border.all(color: const Color(0xFFE8DFD4)),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withOpacity(0.08),
@@ -984,14 +1007,12 @@ class LoginScreen extends StatelessWidget {
                   }
 
                   return Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 0),
+                    margin: const EdgeInsets.symmetric(horizontal: 20),
                     padding: const EdgeInsets.all(24),
                     decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(35),
-                        topRight: Radius.circular(35),
-                      ),
+                      color: const Color(0xFFF9F6F1),
+                      borderRadius: BorderRadius.circular(24),
+                          border: Border.all(color: const Color(0xFFE8DFD4)),
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withOpacity(0.08),
@@ -1012,7 +1033,7 @@ class LoginScreen extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 20,
                                 fontFamily: FontFamily.hanKenBold,
-                                color: Color(0xff0B1C30)
+                                color: Color(0xff2E241D)
                               ),
                             ),
                           ),
@@ -1183,8 +1204,11 @@ class LoginScreen extends StatelessWidget {
                       ),
                     ),
                   );
-               }
-
+                        }),
+                        ]),
+                        const Padding(padding: EdgeInsets.only(top: 18, bottom: 14), child: PoweredBy()),
+                      ],
+                    ),
                   ),
                 ),
               ),
