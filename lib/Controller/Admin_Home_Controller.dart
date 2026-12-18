@@ -46,8 +46,9 @@ class AdminHomeController extends GetxController {
 
   String getTitle(int i) {
     switch (i) {
-      case 0: return 'Product';
-      case 1: return 'Scan';
+      case 0: return 'Dashboard';
+      case 1: return 'Product';
+      case 2: return 'Scan';
       default: return 'Salary Report';
     }
   }

@@ -96,7 +96,7 @@ class UpadReportScreen extends StatelessWidget {
                   'Monthly Details',
                   style: TextStyle(
                     fontFamily: FontFamily.hanKenBold,
-                    fontSize: 15,
+                    fontSize: 14,
                     color: AppColors.textColor,
                   ),
                 ),
@@ -163,7 +163,7 @@ class UpadReportScreen extends StatelessWidget {
             'Filter UPAD Report',
             style: TextStyle(
               fontFamily: FontFamily.hanKenBold,
-              fontSize: 18,
+              fontSize: 16,
               color: AppColors.textColor,
             ),
           ),
@@ -311,7 +311,7 @@ class _EmptyState extends StatelessWidget {
             'No UPAD records found',
             style: TextStyle(
               fontFamily: FontFamily.hanKenBold,
-              fontSize: 15,
+              fontSize: 14,
               color: AppColors.textColor,
             ),
           ),

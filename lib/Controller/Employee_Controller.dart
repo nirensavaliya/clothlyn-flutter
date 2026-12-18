@@ -48,6 +48,10 @@ class EmployeeController extends GetxController {
   TextEditingController ifscCodeController = TextEditingController();
   TextEditingController bankNameController = TextEditingController();
   TextEditingController bankBranchNameController = TextEditingController();
+  TextEditingController passwordController = TextEditingController();
+
+  /// Workers of this client log in with a password (the client's login setting).
+  RxBool workerUsesPassword = false.obs;
   RxList<String> selectedList = <String>[].obs;
   final MultiSelectController<String> machineController = MultiSelectController();
   final MultiSelectController<String> scanPermissionController = MultiSelectController();
@@ -77,6 +81,39 @@ class EmployeeController extends GetxController {
     super.onInit();
     loadFirstPage();
     fetchProcess();
+    loadLoginMethod();
+  }
+
+  Future<void> loadLoginMethod() async {
+    try {
+      final code = GetStorageData.readString(GetStorageData.companyCode) ?? '';
+      final response = await _apiService.getRequest("${ApiConstants.getClientByCode}$code");
+      final data = response.data is Map ? response.data['data'] : null;
+      workerUsesPassword.value = data is Map && data['workerLoginMethod'] == 'password';
+    } catch (e) {
+      log("Login method: $e");
+    }
+  }
+
+  /// Set a worker's app password (nothing else of the worker changes).
+  Future<bool> setWorkerPassword(String employeeId, String password) async {
+    final token = _token;
+    if (token == null) return false;
+    try {
+      final response = await _apiService.putRequest(
+        "${ApiConstants.employees}/$employeeId/password",
+        data: {"password": password},
+        headers: {"Authorization": "Bearer $token"},
+      );
+      if (response.statusCode == 200) {
+        ToastWidget.showToastCustom("Password saved", color: Colors.green);
+        return true;
+      }
+      ToastWidget.showToastCustom(response.data?['message']?.toString() ?? "Could not save", color: Colors.red);
+    } catch (e) {
+      ToastWidget.showToastCustom(e.toString().replaceFirst('Exception: ', ''), color: Colors.red);
+    }
+    return false;
   }
 
   void toggle(int index) {
@@ -267,6 +304,7 @@ class EmployeeController extends GetxController {
         "referenceMobileNumber": referenceMobileNumberController.text,
 
         "employeeRole": ["employee"],
+        if (workerUsesPassword.value && passwordController.text.isNotEmpty) "password": passwordController.text,
         "role": selectedMachineIds,
         "machine": [],
         "scanPermission": selectedScanIds,

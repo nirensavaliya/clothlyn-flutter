@@ -52,7 +52,7 @@ class HomeScreen extends StatelessWidget {
             showBack: false,
             title: 'Dashboard',
             actions: GestureDetector(
-              onTap: () => openProfileBottomSheet(context),
+              onTap: () => Get.toNamed(AppRoutes.profileScreen),
               child: Container(
                 width: 34,
                 height: 34,
@@ -196,7 +196,7 @@ class _CompactWelcome extends StatelessWidget {
               initials,
               style: TextStyle(
                 fontFamily: FontFamily.hanKenBold,
-                fontSize: 15,
+                fontSize: 14,
                 color: AppColors.floatingBtnColor,
               ),
             ),

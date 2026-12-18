@@ -57,7 +57,7 @@ class AlterHistoryScreen extends StatelessWidget {
                         child: Text(
                           'No alter found',
                           style: TextStyle(
-                            fontSize: 16,
+                            fontSize: 14,
                             fontFamily: FontFamily.hanKenMedium,
                             color: Colors.grey,
                           ),
@@ -134,7 +134,7 @@ class AlterHistoryScreen extends StatelessWidget {
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontFamily: FontFamily.hanKenBold,
-                fontSize: 18,
+                fontSize: 16,
                 color: AppColors.textColor,
               ),
             ),
@@ -207,7 +207,7 @@ class _AlterHistoryCard extends StatelessWidget {
                           text: lotNo,
                           style: TextStyle(
                             fontFamily: FontFamily.hanKenBold,
-                            fontSize: 16,
+                            fontSize: 14,
                             color: AppColors.textColor,
                           ),
                         ),
@@ -274,7 +274,7 @@ class _AlterHistoryCard extends StatelessWidget {
                           '$alterPic',
                           style: TextStyle(
                             fontFamily: FontFamily.hanKenBold,
-                            fontSize: 16,
+                            fontSize: 14,
                             color: AppColors.textColor,
                           ),
                         ),

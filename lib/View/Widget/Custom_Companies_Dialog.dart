@@ -69,7 +69,7 @@ class CustomCompaniesDialog extends StatelessWidget {
               "Create Company",
               style: TextStyle(
                   fontFamily: FontFamily.hanKenBold,
-                  fontSize: 18),
+                  fontSize: 16),
             ),
             const Spacer(),
             InkWell(
@@ -124,12 +124,7 @@ class CustomCompaniesDialog extends StatelessWidget {
                         RichText(
                           text:  TextSpan(
                             text: "Employee",
-                            style: TextStyle(
-                              fontFamily: FontFamily.hanKenMedium,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
-                              color: Color(0xFF7D766C),
-                            ),
+                            style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                             // children: [
                             //   TextSpan(text: " *", style: TextStyle(color: Colors.red))
                             // ],
@@ -145,7 +140,7 @@ class CustomCompaniesDialog extends StatelessWidget {
                           },
                           textStyle:  TextStyle(
                             fontFamily: FontFamily.hanKenMedium,
-                            fontSize: 15,
+                            fontSize: 14,
                             color: Colors.black,
                           ),
                           menuStyle: MenuStyle(
@@ -187,7 +182,7 @@ class CustomCompaniesDialog extends StatelessWidget {
                                 textStyle: MaterialStateProperty.all(
                                   TextStyle(
                                     fontFamily: FontFamily.hanKenMedium,
-                                    fontSize: 15,
+                                    fontSize: 14,
                                   ),
                                 ),
                                 backgroundColor: MaterialStateProperty.resolveWith(
@@ -224,7 +219,7 @@ class CustomCompaniesDialog extends StatelessWidget {
                         ),
                         child:  Text("Cancel",style: TextStyle(
                           fontFamily: FontFamily.hanKenBold,
-                          fontSize: 15,
+                          fontSize: 14,
                           color: Colors.black,
                         ),),
                       ),
@@ -288,7 +283,7 @@ class CustomCompaniesDialog extends StatelessWidget {
                                     : (isEdit ? "Update Company" : "Add Company"),
                                 style: TextStyle(
                                 fontFamily: FontFamily.hanKenMedium,
-                                fontSize: 16,
+                                fontSize: 14,
                                 color: Colors.white,
                               ),),
                             ),

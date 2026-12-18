@@ -57,7 +57,7 @@ class RejectScreen extends StatelessWidget {
                         child: Text(
                           'No reject found',
                           style: TextStyle(
-                            fontSize: 16,
+                            fontSize: 14,
                             fontFamily: FontFamily.hanKenMedium,
                             color: Colors.grey,
                           ),
@@ -131,7 +131,7 @@ class RejectScreen extends StatelessWidget {
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontFamily: FontFamily.hanKenBold,
-                fontSize: 18,
+                fontSize: 16,
                 color: AppColors.textColor,
               ),
             ),
@@ -209,7 +209,7 @@ class _RejectCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontFamily: FontFamily.hanKenBold,
-                      fontSize: 16,
+                      fontSize: 14,
                       color: AppColors.textColor,
                     ),
                   ),

@@ -45,7 +45,7 @@ class ProductReportScreen extends StatelessWidget {
                     },
                     textStyle: TextStyle(
                       fontFamily: FontFamily.hanKenMedium,
-                      fontSize: 15,
+                      fontSize: 14,
                       color: AppColors.textColor,
                     ),
                     menuStyle: MenuStyle(
@@ -91,7 +91,7 @@ class ProductReportScreen extends StatelessWidget {
                           textStyle: MaterialStateProperty.all(
                             TextStyle(
                               fontFamily: FontFamily.hanKenMedium,
-                              fontSize: 15,
+                              fontSize: 14,
                             ),
                           ),
                           backgroundColor: MaterialStateProperty.resolveWith(
@@ -119,7 +119,7 @@ class ProductReportScreen extends StatelessWidget {
                                   'No Product Found',
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
-                                    fontSize: 16,
+                                    fontSize: 14,
                                     fontFamily: FontFamily.hanKenMedium,
                                     color: Colors.grey,
                                   ),
@@ -224,7 +224,7 @@ class _ProductReportCard extends StatelessWidget {
                           text: color,
                           style: TextStyle(
                             fontFamily: FontFamily.hanKenBold,
-                            fontSize: 16,
+                            fontSize: 14,
                             color: AppColors.textColor,
                           ),
                         ),

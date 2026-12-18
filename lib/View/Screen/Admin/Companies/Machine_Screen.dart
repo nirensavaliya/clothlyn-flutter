@@ -92,7 +92,7 @@ class MachineScreen extends StatelessWidget {
                         child: Text(
                           'No available machine',
                           style: TextStyle(
-                            fontSize: 16,
+                            fontSize: 14,
                             fontFamily: FontFamily.hanKenMedium,
                             color: Colors.grey,
                           ),
@@ -186,7 +186,7 @@ class MachineScreen extends StatelessWidget {
                  Text(
                    'Confirm Delete',
                    style: TextStyle(
-                     fontSize: 18,
+                     fontSize: 16,
                      fontFamily: FontFamily.hanKenBold,
                      fontWeight: FontWeight.bold,
                    ),
@@ -207,7 +207,7 @@ class MachineScreen extends StatelessWidget {
                        const TextSpan(text: 'Are you sure you want to design '),
                        TextSpan(
                          text: machineName,
-                         style:  TextStyle(fontSize: 15,fontFamily: FontFamily.hanKenBold,color: Colors.black),
+                         style:  TextStyle(fontSize: 14,fontFamily: FontFamily.hanKenBold,color: Colors.black),
                        ),
                        const TextSpan(text: '?'),
                      ],
@@ -376,7 +376,7 @@ class _MachineCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontFamily: FontFamily.hanKenBold,
-                      fontSize: 16,
+                      fontSize: 14,
                       color: AppColors.textColor,
                     ),
                   ),
@@ -492,7 +492,7 @@ void showAddMachineDialog(
               style: TextStyle(
                 color: AppColors.accentBrown,
                 fontFamily: FontFamily.hanKenBold,
-                fontSize: 18,
+                fontSize: 16,
               ),
             ),
             const Spacer(),
@@ -514,12 +514,7 @@ void showAddMachineDialog(
               RichText(
                 text: TextSpan(
                   text: 'Machine Name',
-                  style: TextStyle(
-                    fontFamily: FontFamily.hanKenMedium,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                    color: Color(0xFF7D766C),
-                  ),
+                  style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                   children: [
                     TextSpan(
                       text: ' *',
@@ -642,7 +637,7 @@ void showAddMachineDialog(
                   style: TextStyle(
                     fontFamily: FontFamily.hanKenBold,
                     fontWeight: FontWeight.bold,
-                    fontSize: 15,
+                    fontSize: 14,
                   ),
                 ),
               ),

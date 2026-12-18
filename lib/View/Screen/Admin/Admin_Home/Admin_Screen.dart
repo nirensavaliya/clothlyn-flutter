@@ -57,7 +57,7 @@ class AdminScreen extends StatelessWidget {
                   child: Text(
                     "No admin users found",
                     style: TextStyle(
-                      fontSize: 17,
+                      fontSize: 15,
                       fontFamily: FontFamily.hanKenBold,
                       fontWeight: FontWeight.w500,
                       color: Colors.grey,
@@ -133,7 +133,7 @@ class AdminScreen extends StatelessWidget {
                    style: TextStyle(
                      color: AppColors.accentBrown,
                        fontFamily: FontFamily.hanKenBold,
-                       fontSize: 18),
+                       fontSize: 16),
                  ),
                  const Spacer(),
                  InkWell(
@@ -163,12 +163,7 @@ class AdminScreen extends StatelessWidget {
                              RichText(
                                text:  TextSpan(
                                  text: "Employee Code",
-                                 style: TextStyle(
-                                   fontFamily: FontFamily.hanKenMedium,
-                                   fontSize: 16,
-                                   fontWeight: FontWeight.w500,
-                                   color: Color(0xFF7D766C),
-                                 ),
+                                 style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                                  children: [
                                    TextSpan(text: " *", style: TextStyle(color: Colors.red))
                                  ],
@@ -198,12 +193,7 @@ class AdminScreen extends StatelessWidget {
                              RichText(
                                text:  TextSpan(
                                  text: "Name",
-                                 style: TextStyle(
-                                   fontFamily: FontFamily.hanKenMedium,
-                                   fontSize: 16,
-                                   fontWeight: FontWeight.w500,
-                                   color: Color(0xFF7D766C),
-                                 ),
+                                 style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                                  children: [
                                    TextSpan(text: " *", style: TextStyle(color: Colors.red))
                                  ],
@@ -231,12 +221,7 @@ class AdminScreen extends StatelessWidget {
                    RichText(
                      text: TextSpan(
                        text: 'Mobile Number ',
-                       style: TextStyle(
-                         color: Colors.black,
-                         fontSize: 14,
-                         fontFamily: FontFamily.hanKenBold,
-                         fontWeight: FontWeight.w600,
-                       ),
+                       style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                        children: [
                          TextSpan(
                            text: '*',
@@ -385,7 +370,7 @@ class AdminScreen extends StatelessWidget {
                        style: TextStyle(
                          fontFamily: FontFamily.hanKenBold,
                          fontWeight: FontWeight.bold,
-                         fontSize: 15,
+                         fontSize: 14,
                        ),
                      ),
                    ),
@@ -429,7 +414,7 @@ class AdminScreen extends StatelessWidget {
            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
            child: Text("Delete Admin",  style: TextStyle(
                fontFamily: FontFamily.hanKenBold,
-               fontSize: 18)),
+               fontSize: 16)),
          ),
          content: Text("Are you sure you want to delete this admin?"),
          actions: [
@@ -498,7 +483,7 @@ class AdminScreen extends StatelessWidget {
                  : Text("Delete",style: TextStyle(
                fontFamily: FontFamily.hanKenBold,
                fontWeight: FontWeight.bold,
-               fontSize: 15,
+               fontSize: 14,
              ),),
            )),
          ],
@@ -589,7 +574,7 @@ class _AdminCard extends StatelessWidget {
                     _initials,
                     style: TextStyle(
                       fontFamily: FontFamily.hanKenBold,
-                      fontSize: 16,
+                      fontSize: 14,
                       color: AppColors.floatingBtnColor,
                     ),
                   ),
@@ -605,7 +590,7 @@ class _AdminCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontFamily: FontFamily.hanKenBold,
-                          fontSize: 16,
+                          fontSize: 14,
                           color: AppColors.textColor,
                         ),
                       ),

@@ -19,14 +19,48 @@ import '../../../Widget/Custom_Spin_Loader.dart';
 
 /// Stock inventory: Items, Inward, Issue to lot, Ready stock, Sale bills.
 class StockScreen extends StatelessWidget {
-  StockScreen({super.key});
+  /// [tab] opens just that one part (the side menu has a page for each, like the website):
+  /// 0 Items, 1 Inward, 2 Issue to lot, 3 Ready stock, 4 Sale bills. Null shows all with tabs.
+  StockScreen({super.key, this.tab});
+
+  final int? tab;
 
   final StockController c = Get.put(StockController());
 
   static const _tabs = ['Items', 'Inward', 'Issue to lot', 'Ready stock', 'Sale bills'];
+  static const _titles = ['Stock', 'Purchase / inward', 'Issue to lot', 'Ready stock', 'Sale bills'];
+
+  Widget _tabBody(int i) => [_ItemsTab(c: c), _InwardTab(c: c), _IssueTab(c: c), _ReadyTab(c: c), _SalesTab(c: c)][i];
+
+  /// One page of the stock module (no tab bar).
+  Widget _single(int i) {
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        const ColoredBox(color: AppColors.bgCream),
+        const FigmaBackgroundBlur(),
+        Scaffold(
+          backgroundColor: Colors.transparent,
+          appBar: commonAppBar(
+            title: _titles[i],
+            actions: Row(mainAxisSize: MainAxisSize.min, children: [
+              IconButton(
+                tooltip: 'Download Excel',
+                icon: const Icon(Icons.download, color: AppColors.iconColor),
+                onPressed: () => exportStockTab(c, i),
+              ),
+              IconButton(icon: const Icon(Icons.refresh, color: AppColors.iconColor), onPressed: c.refreshAll),
+            ]),
+          ),
+          body: Column(children: [_SummaryStrip(c: c), Expanded(child: _tabBody(i))]),
+        ),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
+    if (tab != null) return _single(tab!);
     return DefaultTabController(
       length: _tabs.length,
       child: Stack(
@@ -492,7 +526,7 @@ class _ItemsTab extends StatelessWidget {
                           Text('${it['name']}', style: _t(15, bold: true)),
                           const SizedBox(height: 3),
                           Text(
-                            '${stockCategories[it['category']] ?? it['category']} · In ${fmtQty(it['inward'])} · Out ${fmtQty(it['issued'])}',
+                            '${'${it['code'] ?? ''}'.isEmpty ? '' : '${it['code']} · '}${stockCategories[it['category']] ?? it['category']} · In ${fmtQty(it['inward'])} · Out ${fmtQty(it['issued'])}',
                             style: _t(12.5, color: AppColors.hintTextColor),
                           ),
                           if (low) Text('Low stock', style: _t(12.5, bold: true, color: const Color(0xFFC2410C))),

@@ -131,7 +131,7 @@ class PermissionHandlerService {
                  Text(
                   "Camera Access Needed",
                   style: TextStyle(
-                      fontSize: 20,
+                      fontSize: 18,
                       fontWeight: FontWeight.w700,
                       fontFamily: FontFamily.jostBold
                   ),
@@ -170,7 +170,7 @@ class PermissionHandlerService {
                       "Open Settings",
                       style: TextStyle(
                         color: Color(0xFF04BCBC),
-                        fontSize: 16,
+                        fontSize: 14,
                         fontFamily: 'Inter',
                       ),
                     ),
@@ -208,7 +208,7 @@ class PermissionHandlerService {
                  Text(
                   "Photo Library Access Needed",
                   style: TextStyle(
-                      fontSize: 20,
+                      fontSize: 18,
                       fontWeight: FontWeight.w700,
                       fontFamily: FontFamily.jostBold
                   ),
@@ -247,7 +247,7 @@ class PermissionHandlerService {
                       "Open Settings",
                       style: TextStyle(
                         color: Color(0xFF04BCBC),
-                        fontSize: 16,
+                        fontSize: 14,
                         fontFamily: 'Inter',
                       ),
                     ),

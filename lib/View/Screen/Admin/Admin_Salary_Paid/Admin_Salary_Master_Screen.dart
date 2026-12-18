@@ -64,7 +64,7 @@ class AdminSalaryMasterScreen extends StatelessWidget {
                       child: Text(
                         "No account details available",
                         style: TextStyle(
-                          fontSize: 17,
+                          fontSize: 15,
                           fontFamily: FontFamily.hanKenBold,
                           fontWeight: FontWeight.w500,
                           color: Colors.grey,
@@ -150,7 +150,7 @@ class AdminSalaryMasterScreen extends StatelessWidget {
                        style: TextStyle(
                          color: AppColors.accentBrown,
                            fontFamily: FontFamily.hanKenBold,
-                           fontSize: 18),
+                           fontSize: 16),
                      ),
                      const Spacer(),
                      InkWell(
@@ -292,7 +292,7 @@ class AdminSalaryMasterScreen extends StatelessWidget {
                                "Bank Details",
                                style: TextStyle(
                                    fontFamily: FontFamily.hanKenBold,
-                                   fontSize: 18),
+                                   fontSize: 16),
                              ),
                              const Gap(15),
                              Row(
@@ -359,7 +359,7 @@ class AdminSalaryMasterScreen extends StatelessWidget {
                                "Salary Summary",
                                style: TextStyle(
                                    fontFamily: FontFamily.hanKenBold,
-                                   fontSize: 18),
+                                   fontSize: 16),
                              ),
                              const Gap(15),
                              Row(
@@ -458,7 +458,7 @@ class AdminSalaryMasterScreen extends StatelessWidget {
                 text: "Employee Code",
                 style: TextStyle(
                   fontFamily: FontFamily.hanKenMedium,
-                  fontSize: 16,
+                  fontSize: 14,
                   fontWeight: FontWeight.w500,
                   color:AppColors.accentBrown,
                 ),
@@ -475,7 +475,7 @@ class AdminSalaryMasterScreen extends StatelessWidget {
                 },
                 textStyle:  TextStyle(
                   fontFamily: FontFamily.hanKenMedium,
-                  fontSize: 15,
+                  fontSize: 14,
                   color: Colors.black,
                 ),
                 menuStyle: MenuStyle(
@@ -513,7 +513,7 @@ class AdminSalaryMasterScreen extends StatelessWidget {
                       textStyle: MaterialStateProperty.all(
                         TextStyle(
                           fontFamily: FontFamily.hanKenMedium,
-                          fontSize: 15,
+                          fontSize: 14,
                         ),
                       ),
                       backgroundColor: MaterialStateProperty.resolveWith(
@@ -533,12 +533,7 @@ class AdminSalaryMasterScreen extends StatelessWidget {
             RichText(
               text:  TextSpan(
                 text: "Nick Name",
-                style: TextStyle(
-                  fontFamily: FontFamily.hanKenMedium,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                  color: Color(0xFF7D766C),
-                ),
+                style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
               ),
             ),
             Gap(8),
@@ -552,7 +547,7 @@ class AdminSalaryMasterScreen extends StatelessWidget {
                 },
                 textStyle:  TextStyle(
                   fontFamily: FontFamily.hanKenMedium,
-                  fontSize: 15,
+                  fontSize: 14,
                   color: Colors.black,
                 ),
                 menuStyle: MenuStyle(
@@ -590,7 +585,7 @@ class AdminSalaryMasterScreen extends StatelessWidget {
                       textStyle: MaterialStateProperty.all(
                         TextStyle(
                           fontFamily: FontFamily.hanKenMedium,
-                          fontSize: 15,
+                          fontSize: 14,
                         ),
                       ),
                       backgroundColor: MaterialStateProperty.resolveWith(
@@ -610,12 +605,7 @@ class AdminSalaryMasterScreen extends StatelessWidget {
             RichText(
               text:  TextSpan(
                 text: "Date Range",
-                style: TextStyle(
-                  fontFamily: FontFamily.hanKenMedium,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                  color: Color(0xFF7D766C),
-                ),
+                style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
               ),
             ),
             Row(
@@ -680,7 +670,7 @@ class AdminSalaryMasterScreen extends StatelessWidget {
               style: TextStyle(
                 fontFamily: FontFamily.hanKenBold,
                 fontWeight: FontWeight.bold,
-                fontSize: 15,
+                fontSize: 14,
               ),
             ),
           )
@@ -755,7 +745,7 @@ class _SalaryMasterCard extends StatelessWidget {
                           text: nickname,
                           style: TextStyle(
                             fontFamily: FontFamily.hanKenBold,
-                            fontSize: 16,
+                            fontSize: 14,
                             color: AppColors.textColor,
                           ),
                         ),
@@ -777,7 +767,7 @@ class _SalaryMasterCard extends StatelessWidget {
                 //   '₹${_money(item.netSalary)}',
                 //   style: TextStyle(
                 //     fontFamily: FontFamily.hanKenBold,
-                //     fontSize: 16,
+                //     fontSize: 14,
                 //     color: _netPayGreen,
                 //   ),
                 // ),

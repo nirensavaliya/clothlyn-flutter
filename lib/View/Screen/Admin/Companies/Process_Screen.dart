@@ -81,7 +81,7 @@ class ProcessScreen extends StatelessWidget {
                         child: Text(
                           'No process found',
                           style: TextStyle(
-                            fontSize: 16,
+                            fontSize: 14,
                             fontFamily: FontFamily.hanKenMedium,
                             color: Colors.grey,
                           ),
@@ -164,7 +164,7 @@ class ProcessScreen extends StatelessWidget {
                    style: TextStyle(
                      color: AppColors.accentBrown,
                        fontFamily: FontFamily.hanKenBold,
-                       fontSize: 18),
+                       fontSize: 16),
                  ),
                  const Spacer(),
                  InkWell(
@@ -187,12 +187,7 @@ class ProcessScreen extends StatelessWidget {
                    RichText(
                      text:  TextSpan(
                        text: "Process Name",
-                       style: TextStyle(
-                         fontFamily: FontFamily.hanKenMedium,
-                         fontSize: 16,
-                         fontWeight: FontWeight.w500,
-                         color: Color(0xFF7D766C),
-                       ),
+                       style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                        children: [
                          TextSpan(text: " *", style: TextStyle(color: Colors.red))
                        ],
@@ -263,7 +258,7 @@ class ProcessScreen extends StatelessWidget {
              //     style: TextStyle(
              //       fontFamily: FontFamily.jostBold,
              //       fontWeight: FontWeight.bold,
-             //       fontSize: 15,
+             //       fontSize: 14,
              //     ),
              //   ),
              // ),
@@ -330,7 +325,7 @@ class ProcessScreen extends StatelessWidget {
                        style: TextStyle(
                          fontFamily: FontFamily.hanKenBold,
                          fontWeight: FontWeight.bold,
-                         fontSize: 15,
+                         fontSize: 14,
                        ),
                      ),
                    ),
@@ -374,7 +369,7 @@ class ProcessScreen extends StatelessWidget {
            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
            child: Text("Delete Process",  style: TextStyle(
                fontFamily: FontFamily.hanKenBold,
-               fontSize: 18)),
+               fontSize: 16)),
          ),
          content: Text("Are you sure you want to delete this process?"),
          actions: [
@@ -445,7 +440,7 @@ class ProcessScreen extends StatelessWidget {
                  : Text("Delete",style: TextStyle(
                fontFamily: FontFamily.hanKenBold,
                fontWeight: FontWeight.bold,
-               fontSize: 15,
+               fontSize: 14,
              ),),
            )),
          ],
@@ -513,7 +508,7 @@ class _ProcessCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontFamily: FontFamily.hanKenBold,
-                      fontSize: 16,
+                      fontSize: 14,
                       color: AppColors.textColor,
                     ),
                   ),
@@ -621,7 +616,7 @@ void showAddProcessDialog(BuildContext context,String userId,{bool isEdit = fals
                 style: TextStyle(
                     color: AppColors.accentBrown,
                     fontFamily: FontFamily.hanKenBold,
-                    fontSize: 18),
+                    fontSize: 16),
               ),
               const Spacer(),
               InkWell(
@@ -644,12 +639,7 @@ void showAddProcessDialog(BuildContext context,String userId,{bool isEdit = fals
                 RichText(
                   text:  TextSpan(
                     text: "Process Name",
-                    style: TextStyle(
-                      fontFamily: FontFamily.hanKenMedium,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xFF7D766C),
-                    ),
+                    style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                     children: [
                       TextSpan(text: " *", style: TextStyle(color: Colors.red))
                     ],
@@ -762,7 +752,7 @@ void showAddProcessDialog(BuildContext context,String userId,{bool isEdit = fals
                     style: TextStyle(
                       fontFamily: FontFamily.hanKenBold,
                       fontWeight: FontWeight.bold,
-                      fontSize: 15,
+                      fontSize: 14,
                     ),
                   ),
                 ),

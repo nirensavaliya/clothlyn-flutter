@@ -81,7 +81,7 @@ class DesignScreen extends StatelessWidget {
                         child: Text(
                           'No available design',
                           style: TextStyle(
-                            fontSize: 16,
+                            fontSize: 14,
                             fontFamily: FontFamily.hanKenMedium,
                             color: Colors.grey,
                           ),
@@ -174,7 +174,7 @@ class DesignScreen extends StatelessWidget {
    //               "Add New Design",
    //               style: TextStyle(
    //                   fontFamily: FontFamily.jostBold,
-   //                   fontSize: 18),
+   //                   fontSize: 16),
    //             ),
    //             const Spacer(),
    //             IconButton(
@@ -202,12 +202,7 @@ class DesignScreen extends StatelessWidget {
    //                       RichText(
    //                         text:  TextSpan(
    //                           text: "Design Number",
-   //                           style: TextStyle(
-   //                             fontFamily: FontFamily.jostMedium,
-   //                             fontSize: 16,
-   //                             fontWeight: FontWeight.w500,
-   //                             color: Color(0xFF7D766C),
-   //                           ),
+   //                           style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
    //                           children: [
    //                             TextSpan(text: " *", style: TextStyle(color: Colors.red))
    //                           ],
@@ -247,12 +242,7 @@ class DesignScreen extends StatelessWidget {
    //                                       RichText(
    //                                         text:  TextSpan(
    //                                           text: "Process",
-   //                                           style: TextStyle(
-   //                                             fontFamily: FontFamily.jostMedium,
-   //                                             fontSize: 16,
-   //                                             fontWeight: FontWeight.w500,
-   //                                             color: Color(0xFF7D766C),
-   //                                           ),
+   //                                           style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
    //                                           children: [
    //                                             TextSpan(text: " *", style: TextStyle(color: Colors.red))
    //                                           ],
@@ -263,17 +253,12 @@ class DesignScreen extends StatelessWidget {
    //                                         value: item.process,
    //                                         style: TextStyle(
    //                                           fontFamily: FontFamily.jostMedium,
-   //                                           fontSize: 15,
+   //                                           fontSize: 14,
    //                                           color: Colors.black
    //                                         ),
    //                                         hint: Text(
    //                                           'Select Process',
-   //                                           style: TextStyle(
-   //                                             color: Color(0xFF7D766C),
-   //                                             fontSize: 16,
-   //                                             fontFamily: FontFamily.jostMedium,
-   //                                             fontWeight: FontWeight.w400,
-   //                                           ),
+   //                                           style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
    //                                         ),
    //                                         decoration:  InputDecoration(
    //                                           border: OutlineInputBorder(
@@ -286,7 +271,7 @@ class DesignScreen extends StatelessWidget {
    //                                               value: "Cutting",
    //                                               child: Text("Cutting",style: TextStyle(
    //                                                 fontFamily: FontFamily.jostMedium,
-   //                                                 fontSize: 15,
+   //                                                 fontSize: 14,
    //                                               ),)),
    //                                           DropdownMenuItem(
    //                                               value: "Stitching",
@@ -606,7 +591,7 @@ class DesignScreen extends StatelessWidget {
                      style: TextStyle(
                          fontFamily: FontFamily.hanKenBold,
                          color: AppColors.accentBrown,
-                         fontSize: 18),
+                         fontSize: 16),
                    ),
                    const Spacer(),
                    InkWell(
@@ -631,12 +616,7 @@ class DesignScreen extends StatelessWidget {
                         RichText(
                           text:  TextSpan(
                             text: "Design Number",
-                            style: TextStyle(
-                              fontFamily: FontFamily.hanKenMedium,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
-                              color: Color(0xFF7D766C),
-                            ),
+                            style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                             children: [
                               TextSpan(text: " *", style: TextStyle(color: Colors.red))
                             ],
@@ -680,12 +660,7 @@ class DesignScreen extends StatelessWidget {
                                                 RichText(
                                                   text: TextSpan(
                                                     text: "Process",
-                                                    style: TextStyle(
-                                                      fontFamily: FontFamily.hanKenMedium,
-                                                      fontSize: 16,
-                                                      fontWeight: FontWeight.w500,
-                                                      color: Color(0xFF7D766C),
-                                                    ),
+                                                    style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                                                     children: const [
                                                       TextSpan(text: " *", style: TextStyle(color: Colors.red))
                                                     ],
@@ -745,12 +720,7 @@ class DesignScreen extends StatelessWidget {
                                                   RichText(
                                                     text: TextSpan(
                                                       text: "Rate",
-                                                      style: TextStyle(
-                                                        fontFamily: FontFamily.hanKenMedium,
-                                                        fontSize: 16,
-                                                        fontWeight: FontWeight.w500,
-                                                        color: Color(0xFF7D766C),
-                                                      ),
+                                                      style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                                                       children: const [
                                                         TextSpan(text: " *", style: TextStyle(color: Colors.red))
                                                       ],
@@ -795,12 +765,7 @@ class DesignScreen extends StatelessWidget {
 
                                       if (item.process == "rc") ...[
                                         const SizedBox(height: 16),
-                                         Text("Select Machine", style: TextStyle(
-                                          fontFamily: FontFamily.hanKenMedium,
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w500,
-                                          color: Color(0xFF7D766C),
-                                        ),),
+                                         Text("Select Machine", style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),),
                                         const SizedBox(height: 6),
 
                                         MultiDropdown<String>(
@@ -895,12 +860,7 @@ class DesignScreen extends StatelessWidget {
                                                     children: [
                                                       Text(
                                                         'Machine Name',
-                                                        style: TextStyle(
-                                                          fontFamily: FontFamily.hanKenMedium,
-                                                          fontSize: 16,
-                                                          fontWeight: FontWeight.w500,
-                                                          color: Color(0xFF7D766C),
-                                                        ),
+                                                        style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                                                       ),
                                                       Gap(8),
                                                       TextFormField(
@@ -908,17 +868,12 @@ class DesignScreen extends StatelessWidget {
                                                         enabled: false,
                                                         style: TextStyle(
                                                           color: Colors.black,
-                                                          fontSize:  16,
+                                                          fontSize:  14,
                                                           fontFamily: FontFamily.hanKenBold,
                                                         ),
 
                                                         decoration:  InputDecoration(
-                                                          hintStyle: TextStyle(
-                                                            color: Color(0xFF7D766C),
-                                                            fontSize: 16,
-                                                            fontFamily: FontFamily.hanKenMedium,
-                                                            fontWeight: FontWeight.w400,
-                                                          ),
+                                                          hintStyle: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                                                           border:  OutlineInputBorder(
                                                             borderRadius: BorderRadius.circular(8),
                                                             borderSide: BorderSide(color: AppColors.borderColor),
@@ -950,12 +905,7 @@ class DesignScreen extends StatelessWidget {
                                                       RichText(
                                                         text: TextSpan(
                                                           text: "Base Rate",
-                                                          style: TextStyle(
-                                                            fontFamily: FontFamily.hanKenMedium,
-                                                            fontSize: 16,
-                                                            fontWeight: FontWeight.w500,
-                                                            color: Color(0xFF7D766C),
-                                                          ),
+                                                          style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                                                         ),
                                                       ),
                                                       const SizedBox(height: 8),
@@ -1020,7 +970,7 @@ class DesignScreen extends StatelessWidget {
                           label:  Text("Add New Process",style: TextStyle(
                               color: AppColors.accentBrown,
                               fontFamily: FontFamily.hanKenBold,
-                              fontSize: 17
+                              fontSize: 15
                           ),),
                           onPressed: () {
                             final last = processList.last;
@@ -1204,7 +1154,7 @@ class DesignScreen extends StatelessWidget {
                         style: TextStyle(
                             fontFamily: FontFamily.hanKenBold,
                             fontWeight: FontWeight.bold,
-                            fontSize: 15,
+                            fontSize: 14,
                             color: Colors.white
                         ),
                       ),
@@ -1295,7 +1245,7 @@ class DesignScreen extends StatelessWidget {
               //     style: TextStyle(
               //       fontFamily: FontFamily.jostBold,
               //       fontWeight: FontWeight.bold,
-              //       fontSize: 15,
+              //       fontSize: 14,
               //     ),
               //   ),
               // )
@@ -1335,7 +1285,7 @@ class DesignScreen extends StatelessWidget {
                 Text(
                  "Update Rates for Design",
                  style: TextStyle(
-                   fontSize: 18,
+                   fontSize: 16,
                    fontFamily: FontFamily.hanKenBold,
                  ),
                ),
@@ -1358,7 +1308,7 @@ class DesignScreen extends StatelessWidget {
                   Text(
                    "Design: ${design.designNumber}",
                    style: TextStyle(
-                     fontSize: 18,
+                     fontSize: 16,
                      fontFamily: FontFamily.hanKenBold,
                    ),
                  ),
@@ -1378,7 +1328,7 @@ class DesignScreen extends StatelessWidget {
                        child: Text(
                          "No Processes Found",
                          style: TextStyle(
-                           fontSize: 16,
+                           fontSize: 14,
                            fontFamily: FontFamily.hanKenMedium,
                            fontWeight: FontWeight.w500,
                          ),
@@ -1499,7 +1449,7 @@ class DesignScreen extends StatelessWidget {
                      style: TextStyle(
                        fontFamily: FontFamily.hanKenBold,
                        fontWeight: FontWeight.bold,
-                       fontSize: 15,
+                       fontSize: 14,
                      ),
                    ),
                  ),
@@ -1557,7 +1507,7 @@ class DesignScreen extends StatelessWidget {
                  Text(
                    'Confirm Delete',
                    style: TextStyle(
-                     fontSize: 18,
+                     fontSize: 16,
                      fontFamily: FontFamily.hanKenBold,
                      fontWeight: FontWeight.bold,
                    ),
@@ -1701,7 +1651,7 @@ class DesignScreen extends StatelessWidget {
              style:  TextStyle(
                fontFamily: FontFamily.hanKenBold,
                fontWeight: FontWeight.bold,
-               fontSize: 16,
+               fontSize: 14,
              ),
            ),
 
@@ -1819,7 +1769,7 @@ class _DesignCard extends StatelessWidget {
                           text: '#$designNo',
                           style: TextStyle(
                             fontFamily: FontFamily.hanKenBold,
-                            fontSize: 16,
+                            fontSize: 14,
                             color: AppColors.textColor,
                           ),
                         ),

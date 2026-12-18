@@ -8,12 +8,17 @@ class AppRoutes{
   static const String upadReportScreen = "/UpadReportScreen";
   static const String scannerScreen = "/ScannerScreen";
   static const String userProfileScreen = "/userProfileScreen";
+  static const String profileScreen = "/profileScreen";
 
   static const String adminHomeScreen = "/adminHomeScreen";
   static const String productScreen = "/productScreen";
   static const String adminSalaryReportScreen = "/adminSalaryReportScreen";
   static const String nonMovingItemScreen = "/nonMovingItemScreen";
   static const String stockScreen = "/stockScreen";
+  static const String stockInwardScreen = "/stockInwardScreen";
+  static const String stockIssueScreen = "/stockIssueScreen";
+  static const String stockReadyScreen = "/stockReadyScreen";
+  static const String stockSalesScreen = "/stockSalesScreen";
   static const String dashboardScreen = "/dashboardScreen";
   static const String adminUPadReportScreen = "/adminUPadReportScreen";
   static const String productReportScreen = "/productReportScreen";

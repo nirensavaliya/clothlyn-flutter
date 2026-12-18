@@ -110,7 +110,7 @@ class SalaryReportScreen extends StatelessWidget {
                       'Monthly Details',
                       style: TextStyle(
                         fontFamily: FontFamily.hanKenBold,
-                        fontSize: 15,
+                        fontSize: 14,
                         color: AppColors.textColor,
                       ),
                     ),
@@ -189,7 +189,7 @@ class SalaryReportScreen extends StatelessWidget {
           'Filter Report',
           style: TextStyle(
             fontFamily: FontFamily.hanKenBold,
-            fontSize: 18,
+            fontSize: 16,
             color: AppColors.textColor,
           ),
         ),
@@ -211,7 +211,7 @@ class SalaryReportScreen extends StatelessWidget {
                   },
                   textStyle: TextStyle(
                     fontFamily: FontFamily.hanKenMedium,
-                    fontSize: 15,
+                    fontSize: 14,
                     color: Colors.black,
                   ),
                   menuStyle: MenuStyle(
@@ -627,7 +627,7 @@ class _EmptyState extends StatelessWidget {
             'Salary Report Not Found',
             style: TextStyle(
               fontFamily: FontFamily.hanKenBold,
-              fontSize: 15,
+              fontSize: 14,
               color: AppColors.textColor,
             ),
           ),

@@ -38,7 +38,7 @@ class BarcodeDialog extends StatelessWidget {
               "Product Details:- ${item.lotNo}",
               style: TextStyle(
                   fontFamily: FontFamily.jostBold,
-                  fontSize: 18),
+                  fontSize: 16),
             ),
             const Spacer(),
             InkWell(
@@ -107,7 +107,7 @@ class BarcodeDialog extends StatelessWidget {
           ),
           child:  Text("Close",style: TextStyle(
             fontFamily: FontFamily.jostBold,
-            fontSize: 15,
+            fontSize: 14,
             color: Colors.black,
           ),),
         ),
@@ -145,7 +145,7 @@ class BarcodeDialog extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: FontFamily.jostBold,
                     fontWeight: FontWeight.bold,
-                    fontSize: 15,
+                    fontSize: 14,
                   ),
                 ),
               ),
@@ -173,15 +173,10 @@ class BarcodeDialog extends StatelessWidget {
       child: Row(
         children: [
           Text("$title: ",
-              style:  TextStyle(
-                fontFamily: FontFamily.hanKenMedium,
-                fontSize: 17,
-                fontWeight: FontWeight.w500,
-                color: Color(0xFF7D766C),
-              )),
+              style:  TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold)),
           Text(value ?? "-",style: TextStyle(
             color: Colors.black,
-            fontSize: 16,
+            fontSize: 14,
             fontFamily: FontFamily.hanKenBold,
           ),),
         ],

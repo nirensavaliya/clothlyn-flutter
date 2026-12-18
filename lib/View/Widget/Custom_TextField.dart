@@ -57,10 +57,10 @@ class CommonTextField extends StatelessWidget {
           Text(
             title ?? "",
             style: TextStyle(
-              fontFamily: FontFamily.hanKenMedium,
-              fontSize: 16,
-              fontWeight: FontWeight.w500,
-              color: Color(0xFF7D766C),
+              fontFamily: FontFamily.hanKenSemiBold,
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: AppColors.titleColor,
             ),
           ),
         if(isTitle)
@@ -77,7 +77,7 @@ class CommonTextField extends StatelessWidget {
             cursorColor: AppColors.accentBrown,
             style: TextStyle(
               color: AppColors.textColor,
-              fontSize: fontSize ?? 16,
+              fontSize: fontSize ?? 14,
               fontFamily: FontFamily.hanKenBold,
             ),
             maxLength: maxLength,
@@ -92,7 +92,8 @@ class CommonTextField extends StatelessWidget {
             validator: validator,
             textAlignVertical: suffix != null ? TextAlignVertical.center : null,
             decoration: InputDecoration(
-
+              isDense: true,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
               counter: SizedBox(),
               counterText: '',
               disabledBorder: InputBorder.none,
@@ -122,7 +123,7 @@ class CommonTextField extends StatelessWidget {
               hintText: hintText ?? "",
               hintStyle: TextStyle(
                 color: AppColors.hintTextColor,
-                fontSize: 16,
+                fontSize: 14,
                 fontFamily: FontFamily.hanKenMedium,
                 fontWeight: FontWeight.w400,
               ),

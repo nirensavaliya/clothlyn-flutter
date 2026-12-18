@@ -63,7 +63,7 @@ class CustomAddSalaryPaidDialog extends StatelessWidget {
               "Add Salary Paid",
               style: TextStyle(
                   fontFamily: FontFamily.hanKenBold,
-                  fontSize: 18),
+                  fontSize: 16),
             ),
             const Spacer(),
             InkWell(
@@ -92,12 +92,7 @@ class CustomAddSalaryPaidDialog extends StatelessWidget {
                       RichText(
                         text:  TextSpan(
                           text: "Employee",
-                          style: TextStyle(
-                            fontFamily: FontFamily.hanKenMedium,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w500,
-                            color: Color(0xFF7D766C),
-                          ),
+                          style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                           // children: [
                           //   TextSpan(text: " *", style: TextStyle(color: Colors.red))
                           // ],
@@ -113,7 +108,7 @@ class CustomAddSalaryPaidDialog extends StatelessWidget {
                         },
                         textStyle:  TextStyle(
                           fontFamily: FontFamily.hanKenMedium,
-                          fontSize: 15,
+                          fontSize: 14,
                           color: Colors.black,
                         ),
                         menuStyle: MenuStyle(
@@ -151,7 +146,7 @@ class CustomAddSalaryPaidDialog extends StatelessWidget {
                               textStyle: MaterialStateProperty.all(
                                 TextStyle(
                                   fontFamily: FontFamily.hanKenMedium,
-                                  fontSize: 15,
+                                  fontSize: 14,
                                 ),
                               ),
                               backgroundColor: MaterialStateProperty.resolveWith(
@@ -197,12 +192,7 @@ class CustomAddSalaryPaidDialog extends StatelessWidget {
                             children: [
                               Text(
                                 "Type",
-                                style: TextStyle(
-                                  fontFamily: FontFamily.hanKenMedium,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w500,
-                                  color: Color(0xFF7D766C),
-                                ),
+                                style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                               ),
                               Gap(8),
                               DropdownMenu<String>(
@@ -218,7 +208,7 @@ class CustomAddSalaryPaidDialog extends StatelessWidget {
                                 },
                                 textStyle: TextStyle(
                                   fontFamily: FontFamily.hanKenMedium,
-                                  fontSize: 15,
+                                  fontSize: 14,
                                   color: Colors.black,
                                 ),
                                 menuStyle: MenuStyle(
@@ -255,7 +245,7 @@ class CustomAddSalaryPaidDialog extends StatelessWidget {
                                       textStyle: MaterialStateProperty.all(
                                         TextStyle(
                                           fontFamily: FontFamily.hanKenMedium,
-                                          fontSize: 15,
+                                          fontSize: 14,
                                         ),
                                       ),
                                       backgroundColor:
@@ -310,7 +300,7 @@ class CustomAddSalaryPaidDialog extends StatelessWidget {
                         ),
                         child:  Text("Cancel",style: TextStyle(
                           fontFamily: FontFamily.hanKenBold,
-                          fontSize: 15,
+                          fontSize: 14,
                           color: Colors.black,
                         ),),
                       ),
@@ -384,7 +374,7 @@ class CustomAddSalaryPaidDialog extends StatelessWidget {
                                     ? (isEdit ? "Updating..." : "Adding...")
                                     : (isEdit ? "Update Salary" : "Add Salary"),                            style: TextStyle(
                                 fontFamily: FontFamily.hanKenMedium,
-                                fontSize: 16,
+                                fontSize: 14,
                                 color: Colors.white,
                               ),),
                             ),
@@ -428,12 +418,7 @@ Widget dateField(String label,BuildContext context,  TextEditingController contr
       RichText(
         text: TextSpan(
           text: label,
-          style:  TextStyle(
-            fontFamily: FontFamily.hanKenMedium,
-            fontSize: 16,
-            fontWeight: FontWeight.w500,
-            color: Color(0xFF7D766C),
-          ),
+          style:  TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
           children: const [
             TextSpan(text: " *", style: TextStyle(color: Colors.red)),
           ],
@@ -446,7 +431,7 @@ Widget dateField(String label,BuildContext context,  TextEditingController contr
         cursorColor: AppColors.accentBrown,
         style: TextStyle(
           color: Colors.black,
-          fontSize: 16,
+          fontSize: 14,
           fontFamily: FontFamily.hanKenBold,
         ),
         textInputAction: TextInputAction.next,
@@ -458,12 +443,7 @@ Widget dateField(String label,BuildContext context,  TextEditingController contr
         },
         decoration: InputDecoration(
           hintText: "dd / mm / yyyy",
-          hintStyle: TextStyle(
-            color: Color(0xFF7D766C),
-            fontSize: 16,
-            fontFamily: FontFamily.hanKenMedium,
-            fontWeight: FontWeight.w400,
-          ),
+          hintStyle: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
           suffixIcon: const Icon(Icons.calendar_today_outlined, size: 18),
           border:  OutlineInputBorder(
             borderRadius: BorderRadius.circular(8),

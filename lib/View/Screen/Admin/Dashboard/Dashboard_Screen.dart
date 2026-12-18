@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../Controller/Admin_Home_Controller.dart';
 import '../../../../Controller/Dashboard_Controller.dart';
 import '../../../../Controller/Stock_Controller.dart';
 import '../../../Common/Get_storage_data.dart';
@@ -51,7 +52,10 @@ String _worker(dynamic u) {
 }
 
 class DashboardScreen extends StatelessWidget {
-  DashboardScreen({super.key});
+  DashboardScreen({super.key, this.embedded = false});
+
+  /// true: just the page content (the Admin home shows it as its first tab).
+  final bool embedded;
 
   final DashboardController c = Get.put(DashboardController());
 
@@ -66,30 +70,30 @@ class DashboardScreen extends StatelessWidget {
 
   void _go(String route) => Get.toNamed(route);
 
+  /// Lots list: the Product tab of the Admin home.
+  void _openLots() {
+    if (embedded) {
+      Get.find<AdminHomeController>().changeTab(1);
+    } else {
+      Get.back();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final month = _months[DateTime.now().month - 1];
-    return Stack(fit: StackFit.expand, children: [
-      const ColoredBox(color: AppColors.bgCream),
-      const FigmaBackgroundBlur(),
-      Scaffold(
-        backgroundColor: Colors.transparent,
-        appBar: commonAppBar(
-          title: 'Dashboard',
-          actions: IconButton(icon: const Icon(Icons.refresh, color: AppColors.iconColor), onPressed: c.refreshAll),
-        ),
-        body: RefreshIndicator(
+    final body = RefreshIndicator(
           onRefresh: c.refreshAll,
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
+            padding: EdgeInsets.fromLTRB(16, 12, 16, embedded ? 120 : 32), // room for the floating bottom bar
             children: [
               Text(_greeting, style: _t(21, bold: true)),
               const SizedBox(height: 10),
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(children: [
-                  _quick('Lots', Icons.upload_outlined, () => Get.back()),
-                  _quick('Scan', Icons.qr_code_scanner, () => _go(AppRoutes.scannerScreen)),
+                  _quick('Lots', Icons.upload_outlined, _openLots),
+                  _quick('Scan', Icons.qr_code_scanner, () => embedded ? Get.find<AdminHomeController>().changeTab(2) : _go(AppRoutes.scannerScreen)),
                   _quick('Pay salary', Icons.account_balance_wallet_outlined, () => _go(AppRoutes.adminSalaryPaidScreen)),
                   _quick('Bills', Icons.receipt_long_outlined, () => _go(AppRoutes.companyReportScreen)),
                 ]),
@@ -101,7 +105,7 @@ class DashboardScreen extends StatelessWidget {
                 return _grid([
                   _kpi('Lots in production', Icons.layers_outlined, const Color(0xFFF3F0FD),
                       c.lots, l == null ? '-' : fmtQty(l['inProduction']), l == null ? '' : '${fmtQty(l['total'])} lots in total',
-                      () => Get.back()),
+                      _openLots),
                   _kpi('Pieces scanned in $month', Icons.qr_code_scanner, const Color(0xFFEDF5FC),
                       c.month, m == null ? '-' : fmtQty(totals['totalPic']), m == null ? '' : '${fmtQty(m['pagination']?['total'])} salary lines',
                       () => _go(AppRoutes.adminSalaryReportScreen)),
@@ -119,6 +123,8 @@ class DashboardScreen extends StatelessWidget {
                 final low = (s['lowStock'] as List? ?? []);
                 final sales = s['salesThisMonth'] as Map? ?? {};
                 void open() => _go(AppRoutes.stockScreen);
+                void openReady() => _go(AppRoutes.stockReadyScreen);
+                void openSales() => _go(AppRoutes.stockSalesScreen);
                 return Padding(
                   padding: const EdgeInsets.only(top: 10),
                   child: _grid([
@@ -127,9 +133,9 @@ class DashboardScreen extends StatelessWidget {
                     _kpi('Low stock items', Icons.warning_amber_outlined, low.isEmpty ? const Color(0xFFECF7F1) : const Color(0xFFFCEFF2),
                         c.stock, '${low.length}', low.isEmpty ? 'all items above limit' : low.take(2).map((i) => i['name']).join(', '), open),
                     _kpi('Ready goods', Icons.inventory_outlined, const Color(0xFFECF7F1),
-                        c.stock, '${fmtQty(s['readyPcs'])} pcs', '${fmtQty(s['readyDesigns'])} designs packed', open),
+                        c.stock, '${fmtQty(s['readyPcs'])} pcs', '${fmtQty(s['readyDesigns'])} designs packed', openReady),
                     _kpi('Sales in $month', Icons.receipt_outlined, const Color(0xFFEDF5FC),
-                        c.stock, _money(sales['amount']), '${fmtQty(sales['bills'])} sale bills', open),
+                        c.stock, _money(sales['amount']), '${fmtQty(sales['bills'])} sale bills', openSales),
                   ]),
                 );
               }),
@@ -208,7 +214,18 @@ class DashboardScreen extends StatelessWidget {
               })),
             ],
           ),
+        );
+    if (embedded) return body;
+    return Stack(fit: StackFit.expand, children: [
+      const ColoredBox(color: AppColors.bgCream),
+      const FigmaBackgroundBlur(),
+      Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: commonAppBar(
+          title: 'Dashboard',
+          actions: IconButton(icon: const Icon(Icons.refresh, color: AppColors.iconColor), onPressed: c.refreshAll),
         ),
+        body: body,
       ),
     ]);
   }

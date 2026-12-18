@@ -60,7 +60,7 @@ class NonMovingItemScreen extends StatelessWidget {
                         "No non-moving items found",
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: 16,
+                          fontSize: 14,
                           fontFamily: FontFamily.hanKenMedium,
                           color: AppColors.hintTextColor,
                         ),
@@ -128,7 +128,7 @@ class NonMovingItemScreen extends StatelessWidget {
                   "Non Moving Details",
                   style: TextStyle(
                     fontFamily: FontFamily.hanKenBold,
-                    fontSize: 18,
+                    fontSize: 16,
                     color: AppColors.titleColor,
                   ),
                 ),
@@ -262,7 +262,7 @@ class NonMovingItemScreen extends StatelessWidget {
           value,
           style: TextStyle(
             color: AppColors.textColor,
-            fontSize: 15,
+            fontSize: 14,
             fontFamily: FontFamily.hanKenBold,
           ),
         ),
@@ -336,7 +336,7 @@ class _NonMovingCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontFamily: FontFamily.hanKenBold,
-                          fontSize: 16,
+                          fontSize: 14,
                           color: AppColors.titleColor,
                         ),
                       ),

@@ -35,6 +35,7 @@ import 'package:clothlyn/View/Screen/Admin/Product/Product_Report_Screen.dart';
 import 'package:clothlyn/View/Screen/Home/Home_Screen.dart';
 import 'package:clothlyn/View/Screen/Login/Login_Screen.dart';
 import 'package:clothlyn/View/Screen/Profile/User_Profile_Screen.dart';
+import 'package:clothlyn/View/Screen/Profile/Profile_Account_Bottom_View.dart';
 import 'package:get/get.dart';
 import 'package:get/get_instance/src/bindings_interface.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
@@ -124,9 +125,45 @@ class AppPages {
     ),
     GetPage(
       name: AppRoutes.stockScreen,
-      page: () => StockScreen(),
+      page: () => StockScreen(tab: 0),
       binding: BindingsBuilder(() {
         Get.lazyPut<StockController>(() => StockController(), fenix: true);
+      }),
+    ),
+    GetPage(
+      name: AppRoutes.stockInwardScreen,
+      page: () => StockScreen(tab: 1),
+      binding: BindingsBuilder(() {
+        Get.lazyPut<StockController>(() => StockController(), fenix: true);
+      }),
+    ),
+    GetPage(
+      name: AppRoutes.stockIssueScreen,
+      page: () => StockScreen(tab: 2),
+      binding: BindingsBuilder(() {
+        Get.lazyPut<StockController>(() => StockController(), fenix: true);
+      }),
+    ),
+    GetPage(
+      name: AppRoutes.stockReadyScreen,
+      page: () => StockScreen(tab: 3),
+      binding: BindingsBuilder(() {
+        Get.lazyPut<StockController>(() => StockController(), fenix: true);
+      }),
+    ),
+    GetPage(
+      name: AppRoutes.stockSalesScreen,
+      page: () => StockScreen(tab: 4),
+      binding: BindingsBuilder(() {
+        Get.lazyPut<StockController>(() => StockController(), fenix: true);
+      }),
+    ),
+    GetPage(
+      name: AppRoutes.profileScreen,
+      page: () => const ProfileScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut<UserProfileController>(() => UserProfileController(), fenix: true);
+        Get.lazyPut<LoginController>(() => LoginController(), fenix: true);
       }),
     ),
     GetPage(

@@ -65,7 +65,7 @@ class UserProfileScreen extends StatelessWidget {
                     'Account Details',
                     style: TextStyle(
                       fontFamily: FontFamily.hanKenBold,
-                      fontSize: 16,
+                      fontSize: 14,
                       color: AppColors.textColor,
                     ),
                   ),
@@ -295,7 +295,7 @@ class UserProfileScreen extends StatelessWidget {
               getInitials(user),
               style: TextStyle(
                 fontFamily: FontFamily.hanKenBold,
-                fontSize: 28,
+                fontSize: 24,
                 color: AppColors.floatingBtnColor,
               ),
             ),
@@ -306,7 +306,7 @@ class UserProfileScreen extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: FontFamily.hanKenBold,
-              fontSize: 20,
+              fontSize: 18,
               color: AppColors.textColor,
             ),
           ),
@@ -422,7 +422,7 @@ class _ProfileInfoTile extends StatelessWidget {
                   value,
                   style: TextStyle(
                     fontFamily: FontFamily.hanKenBold,
-                    fontSize: 15,
+                    fontSize: 14,
                     color: AppColors.textColor,
                   ),
                 ),

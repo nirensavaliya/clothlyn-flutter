@@ -155,7 +155,7 @@ class _ScannerBodyState extends State<ScannerBody> {
                   ?  Center(child: Text("No Product Found",
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 14,
                   fontFamily: FontFamily.hanKenBold,
                   color: Colors.grey,
                 ),))
@@ -238,7 +238,7 @@ class _ScannerBodyState extends State<ScannerBody> {
                     "Loading item details...",
                     style: TextStyle(
                       fontFamily: FontFamily.hanKenMedium,
-                      fontSize: 15,
+                      fontSize: 14,
                       color: Colors.white,
                     ),
                   ),
@@ -267,7 +267,7 @@ class _ScannerBodyState extends State<ScannerBody> {
     //                       ?  Center(child: Text("No Product Found",
     //                     textAlign: TextAlign.center,
     //                     style: TextStyle(
-    //                       fontSize: 16,
+    //                       fontSize: 14,
     //                       fontFamily: FontFamily.jostBold,
     //                       color: Colors.grey,
     //                     ),))
@@ -354,7 +354,7 @@ class _ScannerBodyState extends State<ScannerBody> {
     //                     "Loading item details...",
     //                     style: TextStyle(
     //                       fontFamily: FontFamily.jostMedium,
-    //                       fontSize: 15,
+    //                       fontSize: 14,
     //                       color: Colors.white,
     //                     ),
     //                   ),
@@ -415,7 +415,7 @@ class _ScannerBodyState extends State<ScannerBody> {
                   item.processName,
                   style:  TextStyle(
                     color: AppColors.textColor,
-                    fontSize: 16,
+                    fontSize: 14,
                     fontFamily: FontFamily.hanKenBold,
                   ),
                 ),
@@ -428,7 +428,7 @@ class _ScannerBodyState extends State<ScannerBody> {
                       style: TextStyle(
                         fontFamily: FontFamily.hanKenMedium,
                         color: Colors.black,
-                        fontSize: 15,
+                        fontSize: 14,
                       ),
                     ),
                     SizedBox(width: 6),
@@ -448,9 +448,33 @@ class _ScannerBodyState extends State<ScannerBody> {
   }
 }
 
-class _FullScreenScannerPage extends StatelessWidget {
+class _FullScreenScannerPage extends StatefulWidget {
   final ScanUserController controller;
   const _FullScreenScannerPage({required this.controller});
+
+  @override
+  State<_FullScreenScannerPage> createState() => _FullScreenScannerPageState();
+}
+
+class _FullScreenScannerPageState extends State<_FullScreenScannerPage> {
+  ScanUserController get controller => widget.controller;
+  final TextEditingController _lotText = TextEditingController();
+
+  @override
+  void dispose() {
+    _lotText.dispose();
+    super.dispose();
+  }
+
+  /// Lot number typed by hand (barcode will not scan): same as scanning it.
+  Future<void> _submitLot(BuildContext context) async {
+    final lot = _lotText.text.trim();
+    if (lot.isEmpty || controller.isScanned) return;
+    FocusScope.of(context).unfocus();
+    await controller.stopScanner();
+    if (context.mounted) Navigator.of(context).pop();
+    await controller.loadUserFromScan(lot);
+  }
 
   Future<void> _onPickFromGallery(BuildContext context) async {
     final scannerController = controller.scannerController;
@@ -567,6 +591,55 @@ class _FullScreenScannerPage extends StatelessWidget {
                   },
                 ),
               ],
+            ),
+          ),
+
+          // Type the lot number when the barcode cannot be scanned
+          Positioned(
+            left: 16,
+            right: 16,
+            bottom: MediaQuery.paddingOf(context).bottom + 20,
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _lotText,
+                      textCapitalization: TextCapitalization.characters,
+                      textInputAction: TextInputAction.go,
+                      onSubmitted: (_) => _submitLot(context),
+                      style: TextStyle(fontSize: 14, fontFamily: FontFamily.hanKenMedium, color: AppColors.titleColor),
+                      decoration: InputDecoration(
+                        hintText: 'Or type lot number',
+                        hintStyle: TextStyle(fontSize: 14, fontFamily: FontFamily.hanKenRegular, color: AppColors.hintTextColor),
+                        prefixIcon: const Icon(Icons.keyboard_alt_outlined, size: 20),
+                        border: InputBorder.none,
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        isDense: true,
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    height: 42,
+                    child: ElevatedButton(
+                      onPressed: () => _submitLot(context),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.appBtnColor,
+                        elevation: 0,
+                        padding: const EdgeInsets.symmetric(horizontal: 18),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                      ),
+                      child: Text('Go', style: TextStyle(color: Colors.white, fontSize: 14, fontFamily: FontFamily.hanKenSemiBold)),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ],

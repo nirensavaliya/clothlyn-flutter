@@ -69,7 +69,7 @@ class CompaniesScreen extends StatelessWidget {
                         child: Text(
                           "No company found",
                           style: TextStyle(
-                            fontSize: 17,
+                            fontSize: 15,
                             fontFamily: FontFamily.hanKenBold,
                             fontWeight: FontWeight.w500,
                             color: Colors.grey,
@@ -170,7 +170,7 @@ class CompaniesScreen extends StatelessWidget {
                 },
                 textStyle: TextStyle(
                   fontFamily: FontFamily.hanKenMedium,
-                  fontSize: 15,
+                  fontSize: 14,
                   color: Colors.black,
                 ),
                 menuStyle: MenuStyle(
@@ -194,7 +194,7 @@ class CompaniesScreen extends StatelessWidget {
                       textStyle: MaterialStateProperty.all(
                         TextStyle(
                           fontFamily: FontFamily.hanKenMedium,
-                          fontSize: 15,
+                          fontSize: 14,
                         ),
                       ),
                       backgroundColor: MaterialStateProperty.resolveWith(
@@ -233,7 +233,7 @@ class CompaniesScreen extends StatelessWidget {
               'Apply',
               style: TextStyle(
                 fontWeight: FontWeight.bold,
-                fontSize: 15,
+                fontSize: 14,
               ),
             ),
           ),
@@ -269,7 +269,7 @@ class CompaniesScreen extends StatelessWidget {
                 Text(
                   'Confirm Delete',
                   style: TextStyle(
-                    fontSize: 18,
+                    fontSize: 16,
                     fontFamily: FontFamily.hanKenBold,
                     fontWeight: FontWeight.bold,
                   ),
@@ -290,7 +290,7 @@ class CompaniesScreen extends StatelessWidget {
                       TextSpan(
                         text: cName,
                         style: TextStyle(
-                          fontSize: 15,
+                          fontSize: 14,
                           fontFamily: FontFamily.hanKenBold,
                           color: Colors.black,
                         ),
@@ -459,7 +459,7 @@ class _CompanyCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontFamily: FontFamily.hanKenBold,
-                      fontSize: 16,
+                      fontSize: 14,
                       color: AppColors.textColor,
                     ),
                   ),

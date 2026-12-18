@@ -98,7 +98,7 @@ class SalaryPaidScreen extends StatelessWidget {
                   'Payment Records',
                   style: TextStyle(
                     fontFamily: FontFamily.hanKenBold,
-                    fontSize: 15,
+                    fontSize: 14,
                     color: AppColors.textColor,
                   ),
                 ),
@@ -166,7 +166,7 @@ class SalaryPaidScreen extends StatelessWidget {
             'Filter Salary Paid',
             style: TextStyle(
               fontFamily: FontFamily.hanKenBold,
-              fontSize: 18,
+              fontSize: 16,
               color: AppColors.textColor,
             ),
           ),
@@ -314,7 +314,7 @@ class _EmptyState extends StatelessWidget {
             'No salary paid records',
             style: TextStyle(
               fontFamily: FontFamily.hanKenBold,
-              fontSize: 15,
+              fontSize: 14,
               color: AppColors.textColor,
             ),
           ),
@@ -382,7 +382,7 @@ class _SalaryPaidCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontFamily: FontFamily.hanKenBold,
-                      fontSize: 15,
+                      fontSize: 14,
                       color: AppColors.textColor,
                     ),
                   ),

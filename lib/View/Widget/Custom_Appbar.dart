@@ -49,7 +49,7 @@ PreferredSizeWidget commonAppBar({
                       title,
                       style: TextStyle(
                         fontFamily: FontFamily.hanKenSemiBold,
-                        fontSize: 20,
+                        fontSize: 18,
                         color: AppColors.titleColor,
                       ),
                     ),

@@ -18,8 +18,6 @@ import '../View/Utills/Global.dart';
 import 'Profile_Controller.dart';
 
 class LoginController extends GetxController {
-  static const String defaultClientCode = 'GI1001';
-
   TextEditingController mobileNumberController = TextEditingController();
   TextEditingController employeeMobileNumberController = TextEditingController();
   TextEditingController otpController = TextEditingController();
@@ -32,12 +30,12 @@ class LoginController extends GetxController {
   RxBool isOtpSentForEmployeeFlow = false.obs;
   RxString getOtp = ''.obs;
 
-  /// Other-tenant login: Client Code sheet (below Send OTP → "Other Client login")
-  RxBool showOtherClientLogin = false.obs;
-  /// Opened from Admin sheet → after Continue return to admin login
-  RxBool otherClientFromAdmin = false.obs;
-  /// Active tenant for OTP / login (Sitaram default = GI1001)
-  RxString activeClientCode = defaultClientCode.obs;
+  /// Client Code card: the first step of every login, as on the website.
+  RxBool showClientCode = true.obs;
+  /// true: admin login follows the client code; false: employee login.
+  RxBool clientCodeForAdmin = true.obs;
+  /// Client of the current login (empty until the client code is verified).
+  RxString activeClientCode = ''.obs;
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   /// Form on FlipCard back ("Welcome Back, Admin") — separate from [formKey] to avoid duplicate GlobalKey
@@ -64,35 +62,25 @@ class LoginController extends GetxController {
   /// Comes from the client code check (`loginMethod`); missing = OTP (Sitaram).
   RxBool usePassword = false.obs;
   RxBool hidePassword = true.obs;
+  /// Workers of this client log in with a password (`workerLoginMethod`); missing = OTP.
+  RxBool workerUsesPassword = false.obs;
   final TextEditingController adminPasswordController = TextEditingController();
 
   @override
   void onInit() {
     super.onInit();
+    // fill in the client code used last on this phone
     final saved = GetStorageData.readString(GetStorageData.companyCode);
-    if (saved is String && saved.trim().isNotEmpty) {
-      activeClientCode.value = saved.trim();
-    } else {
-      activeClientCode.value = defaultClientCode;
-      GetStorageData.saveString(GetStorageData.companyCode, defaultClientCode);
-    }
-    refreshLoginMethod();
+    if (saved is String) activeClientCode.value = saved.trim();
+    employeeCodeController.text = activeClientCode.value;
   }
 
   void _applyLoginMethod(dynamic body) {
     final data = body is Map ? (body['data'] is Map ? body['data'] : body) : null;
     usePassword.value = data is Map && data['loginMethod'] == 'password';
+    workerUsesPassword.value = data is Map && data['workerLoginMethod'] == 'password';
     adminPasswordController.clear();
-  }
-
-  /// Ask the server how this client's admins log in.
-  Future<void> refreshLoginMethod() async {
-    try {
-      final response = await _apiService.getRequest("${ApiConstants.getClientByCode}$_clientCodeForAuth");
-      if (response.statusCode == 200) _applyLoginMethod(response.data);
-    } catch (_) {
-      usePassword.value = false;
-    }
+    hidePassword.value = true;
   }
 
   /// Admin login with mobile number + password.
@@ -141,10 +129,7 @@ class LoginController extends GetxController {
     }
   }
 
-  String get _clientCodeForAuth =>
-      activeClientCode.value.trim().isEmpty
-          ? defaultClientCode
-          : activeClientCode.value.trim();
+  String get _clientCodeForAuth => activeClientCode.value.trim();
 
   void sendOtp() {
     if (formKey.currentState!.validate()) {
@@ -159,87 +144,31 @@ class LoginController extends GetxController {
   //   }
   // }
 
-  void openEmployeeView() {
-    currentView.value = LoginViewState.employee;
-
-    isEmployeeView.value = true;
-    showOtherClientLogin.value = false;
+  /// Show the Client Code card; admin or employee login comes after it.
+  void openClientCode({required bool admin}) {
+    clientCodeForAdmin.value = admin;
+    showClientCode.value = true;
+    isEmployeeView.value = false;
     isEmployeeFlowCompleted.value = false;
     isOtpSentForEmployeeFlow.value = false;
-    showCompanyDropdown.value = false;
     isOtpSent.value = false;
-    employeeCodeController.clear();
-    employeeCode.value = '';
+    isRequestOTP.value = false;
+    showCompanyDropdown.value = false;
     companies.clear();
-  }
-
-  void openCustomerView() {
-    currentView.value = LoginViewState.mobile;
-
-    isEmployeeView.value = false;
-    isEmployeeFlowCompleted.value = false;
-    isOtpSentForEmployeeFlow.value = false;
-    showCompanyDropdown.value = false;
-    isOtpSent.value = false;
-    isRequestOTP.value = false;
-    showOtherClientLogin.value = false;
-  }
-
-  void openOtherClientLogin({bool fromAdmin = false}) {
-    otherClientFromAdmin.value = fromAdmin;
-    showOtherClientLogin.value = true;
-    isEmployeeView.value = false;
-    isEmployeeFlowCompleted.value = false;
-    isOtpSentForEmployeeFlow.value = false;
-    isOtpSent.value = false;
-    isRequestOTP.value = false;
-    employeeCodeController.clear();
+    adminPasswordController.clear();
+    employeeCodeController.text = activeClientCode.value;
     employeeCode.value = '';
     currentView.value = LoginViewState.mobile;
   }
 
-  void backToSitaramLogin() {
-    final returnToAdmin = otherClientFromAdmin.value;
-    showOtherClientLogin.value = false;
-    otherClientFromAdmin.value = false;
-    isEmployeeView.value = returnToAdmin;
-    isEmployeeFlowCompleted.value = false;
-    isOtpSentForEmployeeFlow.value = false;
-    isOtpSent.value = false;
-    isRequestOTP.value = false;
-    employeeCodeController.clear();
-    employeeCode.value = '';
-    activeClientCode.value = defaultClientCode;
-    GetStorageData.saveString(GetStorageData.companyCode, defaultClientCode);
-    currentView.value =
-        returnToAdmin ? LoginViewState.employee : LoginViewState.mobile;    refreshLoginMethod();
-  }
-
-  /// From Client Code sheet → always land on user (employee) mobile login.
-  void backToUserLoginFromClientCode() {
-    otherClientFromAdmin.value = false;
-    showOtherClientLogin.value = false;
-    isEmployeeView.value = false;
-    isEmployeeFlowCompleted.value = false;
-    isOtpSentForEmployeeFlow.value = false;
-    isOtpSent.value = false;
-    isRequestOTP.value = false;
-    employeeCodeController.clear();
-    employeeCode.value = '';
-    activeClientCode.value = defaultClientCode;
-    GetStorageData.saveString(GetStorageData.companyCode, defaultClientCode);
-    currentView.value = LoginViewState.mobile;
-    refreshLoginMethod();
-  }
-
-  /// Verify client code (MD: multi-tenant), then return to mobile OTP sheet.
+  /// Verify the client code, then show the admin or employee login.
   Future<void> continueWithClientCode() async {
     if (!(clientCodeFormKey.currentState?.validate() ?? false)) return;
     disposeKeyboard(Get.context!);
 
-    final code = employeeCodeController.text.trim();
-    if (code.isEmpty) {
-      ToastWidget.showToastCustom("Please enter client code", color: Colors.red);
+    final code = employeeCodeController.text.trim().toUpperCase();
+    if (!RegExp(r'^GI[A-Z0-9]{4}$').hasMatch(code)) {
+      ToastWidget.showToastCustom("Enter a valid client code (e.g. GI1001)", color: Colors.red);
       return;
     }
 
@@ -258,9 +187,9 @@ class LoginController extends GetxController {
         activeClientCode.value = code;
         employeeCode.value = code;
         await GetStorageData.saveString(GetStorageData.companyCode, code);
-        showOtherClientLogin.value = false;
+        showClientCode.value = false;
         isOtpSent.value = false;
-        if (otherClientFromAdmin.value) {
+        if (clientCodeForAdmin.value) {
           isEmployeeView.value = true;
           currentView.value = LoginViewState.employee;
         }
@@ -489,6 +418,11 @@ class LoginController extends GetxController {
     disposeKeyboard(Get.context!);
     final mobile = mobileNumberController.text.trim();
 
+    if (workerUsesPassword.value) {
+      await loginWorkerWithPassword();
+      return;
+    }
+
     try {
       isRequestOTP.value = true;
 
@@ -497,7 +431,7 @@ class LoginController extends GetxController {
         data: {
           "phoneNumber": mobile,
           "clientCode": _clientCodeForAuth,
-          // "country_code": "+91",
+          "loginType": "employee",
         },
 
       );
@@ -566,30 +500,7 @@ class LoginController extends GetxController {
       log("EMPLOYEE---LOGIN Response: ${response.data}");
 
       if (response.statusCode == 200) {
-        final loginResponseModel = EmployeeLoginResponse.fromJson(response.data);
-        // loginResponse = loginResponseModel;
-        final data = loginResponseModel.data;
-
-        ToastWidget.showToastCustom("Login Successfully.",
-            color: AppColors.greenColor
-        );
-        await GetStorageData.saveString(GetStorageData.token, data.token);
-        await GetStorageData.saveString(GetStorageData.userId, data.user.id);
-        await GetStorageData.saveString(GetStorageData.userType, data.user.employeeRole);
-        await GetStorageData.saveString(GetStorageData.loginData, jsonEncode(data.user.toJson()));
-        await GetStorageData.saveString(GetStorageData.isOtpVerified, "true");
-        await GetStorageData.saveString(
-          GetStorageData.companyCode,
-          _clientCodeForAuth,
-        );
-        await ScreenSecurityService.enableForEmployee();
-        Get.offAllNamed(AppRoutes.homeScreen);
-
-        /*if (data['accountRole'] == "admin") {
-          Get.offAllNamed(AppRoutes.adminHomeScreen);
-        } else {
-          Get.offAllNamed(AppRoutes.homeScreen);
-        }*/
+        await _finishWorkerLogin(response.data);
       }
 
     } catch (e) {
@@ -599,6 +510,47 @@ class LoginController extends GetxController {
     }
   }
 
+
+  /// Worker login with mobile number + password.
+  Future<void> loginWorkerWithPassword() async {
+    try {
+      isRequestOTP.value = true;
+      final response = await _apiService.postRequest(
+        ApiConstants.passwordLogin,
+        data: {
+          "phoneNumber": mobileNumberController.text.trim(),
+          "password": adminPasswordController.text,
+          "clientCode": _clientCodeForAuth,
+          "loginType": "employee",
+        },
+      );
+      if (response.statusCode == 200 && response.data != null) {
+        adminPasswordController.clear();
+        await _finishWorkerLogin(response.data);
+      } else {
+        ToastWidget.showToastCustom(response.data?['message']?.toString() ?? "Login failed", color: Colors.red);
+      }
+    } catch (e) {
+      final msg = e.toString().replaceFirst('Exception: ', '');
+      adminPasswordController.clear();
+      ToastWidget.showToastCustom(msg.isNotEmpty ? msg : "Login failed", color: Colors.red);
+    } finally {
+      isRequestOTP.value = false;
+    }
+  }
+
+  Future<void> _finishWorkerLogin(dynamic body) async {
+    final data = EmployeeLoginResponse.fromJson(body).data;
+    ToastWidget.showToastCustom("Login Successfully.", color: AppColors.greenColor);
+    await GetStorageData.saveString(GetStorageData.token, data.token);
+    await GetStorageData.saveString(GetStorageData.userId, data.user.id);
+    await GetStorageData.saveString(GetStorageData.userType, data.user.employeeRole);
+    await GetStorageData.saveString(GetStorageData.loginData, jsonEncode(data.user.toJson()));
+    await GetStorageData.saveString(GetStorageData.isOtpVerified, "true");
+    await GetStorageData.saveString(GetStorageData.companyCode, _clientCodeForAuth);
+    await ScreenSecurityService.enableForEmployee();
+    Get.offAllNamed(AppRoutes.homeScreen);
+  }
 
   Future<void> logout() async {
     try {
@@ -628,8 +580,13 @@ class LoginController extends GetxController {
         );
         await GetStorageData.removeData(GetStorageData.loginData);
         await ScreenSecurityService.disable();
+        final lastClientCode = GetStorageData.readString(GetStorageData.companyCode);
         GetStorageData.clearAll();
         await GetStorageData.saveString(GetStorageData.isOtpVerified, "false");
+        if (lastClientCode is String && lastClientCode.isNotEmpty) {
+          await GetStorageData.saveString(GetStorageData.companyCode, lastClientCode);
+        }
+        openClientCode(admin: true);
         Get.delete<UserProfileController>();
 
         Get.offAllNamed(AppRoutes.loginScreen);

@@ -64,7 +64,7 @@ class AdminUpadReportScreen extends StatelessWidget {
                         "Add New UPAD",
                         style: TextStyle(
                           fontFamily: FontFamily.jostBold,
-                          fontSize: 16,
+                          fontSize: 14,
                           color: Colors.white,
                         ),
                       ),
@@ -82,7 +82,7 @@ class AdminUpadReportScreen extends StatelessWidget {
                     child: Center(child: Text("No Upad Found",
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontSize: 16,
+                        fontSize: 14,
                         fontFamily: FontFamily.jostBold,
                         color: Colors.grey,
                       ),)),

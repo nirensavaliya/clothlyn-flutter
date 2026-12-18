@@ -36,12 +36,7 @@ class AdminSalaryReportScreen extends StatelessWidget {
             RichText(
               text: TextSpan(
                 text: 'Status',
-                style: TextStyle(
-                  fontFamily: FontFamily.hanKenMedium,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                  color: Color(0xFF7D766C),
-                ),
+                style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
               ),
             ),
             Gap(8),
@@ -62,7 +57,7 @@ class AdminSalaryReportScreen extends StatelessWidget {
                 },
                 textStyle: TextStyle(
                   fontFamily: FontFamily.hanKenMedium,
-                  fontSize: 15,
+                  fontSize: 14,
                   color: Colors.black,
                 ),
                 menuStyle: MenuStyle(
@@ -103,7 +98,7 @@ class AdminSalaryReportScreen extends StatelessWidget {
                       textStyle: MaterialStateProperty.all(
                         TextStyle(
                           fontFamily: FontFamily.hanKenMedium,
-                          fontSize: 15,
+                          fontSize: 14,
                         ),
                       ),
                       backgroundColor: MaterialStateProperty.resolveWith(
@@ -124,12 +119,7 @@ class AdminSalaryReportScreen extends StatelessWidget {
             RichText(
               text: TextSpan(
                 text: 'Employee',
-                style: TextStyle(
-                  fontFamily: FontFamily.hanKenMedium,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                  color: Color(0xFF7D766C),
-                ),
+                style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
               ),
             ),
             Gap(8),
@@ -147,7 +137,7 @@ class AdminSalaryReportScreen extends StatelessWidget {
                 },
                 textStyle: TextStyle(
                   fontFamily: FontFamily.hanKenMedium,
-                  fontSize: 15,
+                  fontSize: 14,
                   color: Colors.black,
                 ),
                 menuStyle: MenuStyle(
@@ -190,7 +180,7 @@ class AdminSalaryReportScreen extends StatelessWidget {
                       textStyle: MaterialStateProperty.all(
                         TextStyle(
                           fontFamily: FontFamily.hanKenMedium,
-                          fontSize: 15,
+                          fontSize: 14,
                         ),
                       ),
                       backgroundColor: MaterialStateProperty.resolveWith(
@@ -211,12 +201,7 @@ class AdminSalaryReportScreen extends StatelessWidget {
             RichText(
               text: TextSpan(
                 text: 'D.No.',
-                style: TextStyle(
-                  fontFamily: FontFamily.hanKenMedium,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                  color: Color(0xFF7D766C),
-                ),
+                style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
               ),
             ),
             Gap(8),
@@ -230,7 +215,7 @@ class AdminSalaryReportScreen extends StatelessWidget {
                 },
                 textStyle: TextStyle(
                   fontFamily: FontFamily.hanKenMedium,
-                  fontSize: 15,
+                  fontSize: 14,
                   color: Colors.black,
                 ),
                 menuStyle: MenuStyle(
@@ -270,7 +255,7 @@ class AdminSalaryReportScreen extends StatelessWidget {
                       textStyle: MaterialStateProperty.all(
                         TextStyle(
                           fontFamily: FontFamily.hanKenMedium,
-                          fontSize: 15,
+                          fontSize: 14,
                         ),
                       ),
                       backgroundColor: MaterialStateProperty.resolveWith(
@@ -400,7 +385,7 @@ class AdminSalaryReportScreen extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: FontFamily.hanKenBold,
                       fontWeight: FontWeight.bold,
-                      fontSize: 15,
+                      fontSize: 14,
                     ),
                   ),
                 ),
@@ -458,7 +443,7 @@ class SalaryReportListBody extends StatelessWidget {
                       'Salary Report',
                       style: TextStyle(
                         fontFamily: FontFamily.hanKenBold,
-                        fontSize: 28,
+                        fontSize: 24,
                         color: _navy,
                       ),
                     ),
@@ -537,7 +522,7 @@ class SalaryReportListBody extends StatelessWidget {
                             'Salary Report Not Found.',
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              fontSize: 16,
+                              fontSize: 14,
                               fontFamily: FontFamily.hanKenMedium,
                               color: AppColors.hintTextColor,
                             ),
@@ -657,7 +642,7 @@ class _SummaryCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontFamily: FontFamily.hanKenBold,
-                    fontSize: 16,
+                    fontSize: 14,
                     color: valueColor ?? const Color(0xFF2E241D),
                   ),
                 ),
@@ -738,7 +723,7 @@ class SalaryReportCard extends StatelessWidget {
                           text: _employeeName,
                           style: TextStyle(
                             fontFamily: FontFamily.hanKenBold,
-                            fontSize: 16,
+                            fontSize: 14,
                             color: AppColors.textColor,
                           ),
                         ),
@@ -845,7 +830,7 @@ class SalaryReportCard extends StatelessWidget {
                   '₹ $netPay',
                   style: TextStyle(
                     fontFamily: FontFamily.hanKenBold,
-                    fontSize: 15,
+                    fontSize: 14,
                     color: _netPayGreen,
                   ),
                 ),

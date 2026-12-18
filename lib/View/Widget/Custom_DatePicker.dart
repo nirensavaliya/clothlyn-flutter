@@ -16,12 +16,7 @@ class CustomDatePicker extends StatelessWidget {
         RichText(
           text: TextSpan(
             text: label,
-            style:  TextStyle(
-              fontFamily: FontFamily.hanKenMedium,
-              fontSize: 16,
-              fontWeight: FontWeight.w500,
-              color: Color(0xFF7D766C),
-            ),
+            style:  TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
             children: const [
               TextSpan(text: " *", style: TextStyle(color: Colors.red)),
             ],
@@ -34,7 +29,7 @@ class CustomDatePicker extends StatelessWidget {
           cursorColor: AppColors.floatingBtnColor,
           style: TextStyle(
             color: Colors.black,
-            fontSize: 16,
+            fontSize: 14,
             fontFamily: FontFamily.hanKenBold,
           ),
           textInputAction: TextInputAction.next,
@@ -46,12 +41,7 @@ class CustomDatePicker extends StatelessWidget {
           },
           decoration: InputDecoration(
             hintText: "dd / mm / yyyy",
-            hintStyle: TextStyle(
-              color: Color(0xFF7D766C),
-              fontSize: 16,
-              fontFamily: FontFamily.hanKenMedium,
-              fontWeight: FontWeight.w400,
-            ),
+            hintStyle: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
             suffixIcon: const Icon(Icons.calendar_today_outlined, size: 18),
             border:  OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),

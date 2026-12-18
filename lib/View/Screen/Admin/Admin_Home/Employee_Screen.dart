@@ -123,7 +123,7 @@ class _EmployeeScreenState extends State<EmployeeScreen> {
                 //               Text(
                 //                 "+12.4% from last",
                 //                 style: TextStyle(
-                //                   fontSize: 16,
+                //                   fontSize: 14,
                 //                   fontWeight: FontWeight.bold,
                 //                   color: Colors.blue,
                 //                 ),
@@ -131,7 +131,7 @@ class _EmployeeScreenState extends State<EmployeeScreen> {
                 //               Text(
                 //                 "month",
                 //                 style: TextStyle(
-                //                   fontSize: 16,
+                //                   fontSize: 14,
                 //                   fontWeight: FontWeight.bold,
                 //                   color: Colors.blue,
                 //                 ),
@@ -198,7 +198,7 @@ class _EmployeeScreenState extends State<EmployeeScreen> {
                         child: Text(
                           "No available employee",
                           style: TextStyle(
-                            fontSize: 17,
+                            fontSize: 15,
                             fontFamily: FontFamily.hanKenBold,
                             fontWeight: FontWeight.w500,
                             color: Colors.grey,
@@ -411,7 +411,7 @@ class _EmployeeCard extends StatelessWidget {
                       _initials,
                       style: TextStyle(
                         fontFamily: FontFamily.hanKenBold,
-                        fontSize: 16,
+                        fontSize: 14,
                         color: AppColors.floatingBtnColor,
                       ),
                     ),
@@ -427,7 +427,7 @@ class _EmployeeCard extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontFamily: FontFamily.hanKenBold,
-                            fontSize: 16,
+                            fontSize: 14,
                             color: AppColors.textColor,
                           ),
                         ),
@@ -486,7 +486,9 @@ class _EmployeeCard extends StatelessWidget {
                       size: 22,
                     ),
                     onSelected: (value) {
-                      if (value == 'view') {
+                      if (value == 'password') {
+                        showWorkerPasswordDialog(context, controller, employee.id, employee.firstName);
+                      } else if (value == 'view') {
                         employeeViewDialog(
                           context,
                           employeeCode: employee.employeeName,
@@ -597,6 +599,19 @@ class _EmployeeCard extends StatelessWidget {
                           ],
                         ),
                       ),
+                      if (controller.workerUsesPassword.value) ...[
+                        const PopupMenuDivider(height: 1),
+                        PopupMenuItem(
+                          value: 'password',
+                          child: Row(
+                            children: [
+                              const Icon(Icons.key_outlined, size: 18),
+                              const SizedBox(width: 8),
+                              Text("Set password", style: TextStyle(fontFamily: FontFamily.hanKenMedium)),
+                            ],
+                          ),
+                        ),
+                      ],
                       const PopupMenuDivider(height: 1),
                       PopupMenuItem(
                         value: 'delete',
@@ -702,6 +717,41 @@ class _EmployeeCard extends StatelessWidget {
   }
 }
 
+void showWorkerPasswordDialog(BuildContext context, EmployeeController controller, String id, String name) {
+  final input = TextEditingController();
+  showDialog(
+    context: context,
+    builder: (dialog) => AlertDialog(
+      title: Text('Password for $name', style: TextStyle(fontSize: 15, fontFamily: FontFamily.hanKenBold)),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          CommonTextField(
+            controller: input,
+            borderRadius: 8,
+            textInputType: TextInputType.visiblePassword,
+            hintText: 'At least 6 characters',
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(dialog), child: const Text('Cancel')),
+        ElevatedButton(
+          onPressed: () async {
+            if (input.text.length < 6) {
+              ToastWidget.showToastCustom('Password must be at least 6 characters', color: Colors.red);
+              return;
+            }
+            if (await controller.setWorkerPassword(id, input.text) && dialog.mounted) Navigator.pop(dialog);
+          },
+          style: ElevatedButton.styleFrom(backgroundColor: AppColors.appBtnColor, foregroundColor: Colors.white),
+          child: const Text('Save'),
+        ),
+      ],
+    ),
+  );
+}
+
 void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool isEdit = false,String? id}) {
   final _formKey = GlobalKey<FormState>();
   if(!isEdit){
@@ -713,6 +763,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
     controller.emailController.clear();
     controller.aadhaarNumberController.clear();
     controller.mobileNumberController.clear();
+    controller.passwordController.clear();
     controller.referenceNameController.clear();
     controller.referenceMobileNumberController.clear();
     controller.acNumberController.clear();
@@ -746,7 +797,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                 style: TextStyle(
                   color: AppColors.accentBrown,
                     fontFamily: FontFamily.hanKenBold,
-                    fontSize: 18),
+                    fontSize: 16),
               ),
               const Spacer(),
               InkWell(
@@ -766,22 +817,16 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
               children: [
 
                 /// DESIGN NUMBER
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                Column(
                   children: [
-                    Expanded(
+                    Padding(padding: EdgeInsets.zero,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           RichText(
                             text:  TextSpan(
                               text: "Employee Code",
-                              style: TextStyle(
-                                fontFamily: FontFamily.hanKenMedium,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                color: Color(0xFF7D766C),
-                              ),
+                              style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                               children: [
                                 TextSpan(text: " *", style: TextStyle(color: Colors.red))
                               ],
@@ -808,20 +853,15 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                         ],
                       ),
                     ),
-                    Gap(10),
-                    Expanded(
+                    Gap(13),
+                    Padding(padding: EdgeInsets.zero,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           RichText(
                             text:  TextSpan(
                               text: "First Name",
-                              style: TextStyle(
-                                fontFamily: FontFamily.hanKenMedium,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                color: Color(0xFF7D766C),
-                              ),
+                              style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                               children: [
                                 TextSpan(text: " *", style: TextStyle(color: Colors.red))
                               ],
@@ -846,22 +886,16 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                   ],
                 ),
                 Gap(13),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                Column(
                   children: [
-                    Expanded(
+                    Padding(padding: EdgeInsets.zero,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           RichText(
                             text:  TextSpan(
                               text: "Last Name",
-                              style: TextStyle(
-                                fontFamily: FontFamily.hanKenMedium,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                color: Color(0xFF7D766C),
-                              ),
+                              style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                               children: [
                                 TextSpan(text: " *", style: TextStyle(color: Colors.red))
                               ],
@@ -883,20 +917,15 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                         ],
                       ),
                     ),
-                    Gap(10),
-                    Expanded(
+                    Gap(13),
+                    Padding(padding: EdgeInsets.zero,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           RichText(
                             text:  TextSpan(
                               text: "Nick Name",
-                              style: TextStyle(
-                                fontFamily: FontFamily.hanKenMedium,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                color: Color(0xFF7D766C),
-                              ),
+                              style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                               children: [
                                 TextSpan(text: " *", style: TextStyle(color: Colors.red))
                               ],
@@ -924,12 +953,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                 RichText(
                   text:  TextSpan(
                     text: "Process Name",
-                    style: TextStyle(
-                          fontFamily: FontFamily.hanKenMedium,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
-                          color: Color(0xFF7D766C),
-                        ),
+                    style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                         children: [
                           TextSpan(text: " *", style: TextStyle(color: Colors.red))
                         ],
@@ -982,22 +1006,16 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                       },
                     ),
                 Gap(13),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                Column(
                   children: [
-                    Expanded(
+                    Padding(padding: EdgeInsets.zero,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           RichText(
                             text:  TextSpan(
                               text: "Aadhaar Number",
-                              style: TextStyle(
-                                fontFamily: FontFamily.hanKenMedium,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                color: Color(0xFF7D766C),
-                              ),
+                              style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                               children: [
                                 TextSpan(text: " *", style: TextStyle(color: Colors.red))
                               ],
@@ -1028,20 +1046,15 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                         ],
                       ),
                     ),
-                    Gap(10),
-                    Expanded(
+                    Gap(13),
+                    Padding(padding: EdgeInsets.zero,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           RichText(
                             text:  TextSpan(
                               text: "Email",
-                              style: TextStyle(
-                                fontFamily: FontFamily.hanKenMedium,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                color: Color(0xFF7D766C),
-                              ),
+                              style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                               children: [
                                 TextSpan(text: " *", style: TextStyle(color: Colors.red))
                               ],
@@ -1076,12 +1089,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                 RichText(
                   text: TextSpan(
                     text: 'Mobile Number ',
-                    style: TextStyle(
-                      color: Colors.black,
-                      fontSize: 14,
-                      fontFamily: FontFamily.hanKenBold,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                     children: [
                       TextSpan(
                         text: '*',
@@ -1124,23 +1132,35 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                   ),
                   hintText: 'Enter mobile number',
                 ),
+                if (!isEdit)
+                  Obx(() => controller.workerUsesPassword.value
+                      ? Padding(
+                          padding: const EdgeInsets.only(top: 13),
+                          child: CommonTextField(
+                            isTitle: true,
+                            title: 'App login password',
+                            controller: controller.passwordController,
+                            borderRadius: 8,
+                            textInputType: TextInputType.visiblePassword,
+                            textInputAction: TextInputAction.next,
+                            hintText: 'At least 6 characters',
+                            validator: (value) => (value != null && value.isNotEmpty && value.length < 6)
+                                ? 'Password must be at least 6 characters'
+                                : null,
+                          ),
+                        )
+                      : const SizedBox.shrink()),
                 Gap(13),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                Column(
                   children: [
-                    Expanded(
+                    Padding(padding: EdgeInsets.zero,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           RichText(
                             text: TextSpan(
                               text: 'Role',
-                              style: TextStyle(
-                                color: Colors.black,
-                                fontSize: 14,
-                                fontFamily: FontFamily.hanKenBold,
-                                fontWeight: FontWeight.w600,
-                              ),
+                              style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                               children: [
                                 TextSpan(
                                   text: '*',
@@ -1182,20 +1202,15 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                         ],
                       ),
                     ),
-                    Gap(10),
-                    Expanded(
+                    Gap(13),
+                    Padding(padding: EdgeInsets.zero,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           RichText(
                             text:  TextSpan(
                               text: "Reference Name",
-                              style: TextStyle(
-                                fontFamily: FontFamily.hanKenMedium,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                color: Color(0xFF7D766C),
-                              ),
+                              style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                               children: [
                                 TextSpan(text: " *", style: TextStyle(color: Colors.red))
                               ],
@@ -1229,12 +1244,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                         RichText(
                           text: TextSpan(
                             text: "Scan Permission",
-                            style: TextStyle(
-                              fontFamily: FontFamily.hanKenMedium,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
-                              color: Color(0xFF7D766C),
-                            ),
+                            style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                             children: [
                               TextSpan(text: " *", style: TextStyle(color: Colors.red))
                             ],
@@ -1281,12 +1291,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                 RichText(
                   text: TextSpan(
                     text: 'Reference Mobile Number ',
-                    style: TextStyle(
-                      color: Colors.black,
-                      fontSize: 14,
-                      fontFamily: FontFamily.hanKenBold,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                     children: [
                       TextSpan(
                         text: '*',
@@ -1339,27 +1344,21 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                         "Bank Details",
                         style: TextStyle(
                             fontFamily: FontFamily.hanKenBold,
-                            fontSize: 18),
+                            fontSize: 16),
                       ),
                     ],
                   ),
                 ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                Column(
                   children: [
-                    Expanded(
+                    Padding(padding: EdgeInsets.zero,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           RichText(
                             text:  TextSpan(
                               text: "Account Number",
-                              style: TextStyle(
-                                fontFamily: FontFamily.hanKenMedium,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                color: Color(0xFF7D766C),
-                              ),
+                              style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                               children: [
                                 TextSpan(text: " *", style: TextStyle(color: Colors.red))
                               ],
@@ -1381,20 +1380,15 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                         ],
                       ),
                     ),
-                    Gap(10),
-                    Expanded(
+                    Gap(13),
+                    Padding(padding: EdgeInsets.zero,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           RichText(
                             text:  TextSpan(
                               text: "Account Holder Name",
-                              style: TextStyle(
-                                fontFamily: FontFamily.hanKenMedium,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                color: Color(0xFF7D766C),
-                              ),
+                              style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                               children: [
                                 TextSpan(text: " *", style: TextStyle(color: Colors.red))
                               ],
@@ -1419,22 +1413,16 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                   ],
                 ),
                 Gap(13),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                Column(
                   children: [
-                    Expanded(
+                    Padding(padding: EdgeInsets.zero,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           RichText(
                             text:  TextSpan(
                               text: "IFSC Code",
-                              style: TextStyle(
-                                fontFamily: FontFamily.hanKenMedium,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                color: Color(0xFF7D766C),
-                              ),
+                              style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                               children: [
                                 TextSpan(text: " *", style: TextStyle(color: Colors.red))
                               ],
@@ -1456,20 +1444,15 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                         ],
                       ),
                     ),
-                    Gap(10),
-                    Expanded(
+                    Gap(13),
+                    Padding(padding: EdgeInsets.zero,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           RichText(
                             text:  TextSpan(
                               text: "Bank Name",
-                              style: TextStyle(
-                                fontFamily: FontFamily.hanKenMedium,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                color: Color(0xFF7D766C),
-                              ),
+                              style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                               children: [
                                 TextSpan(text: " *", style: TextStyle(color: Colors.red))
                               ],
@@ -1497,12 +1480,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                 RichText(
                   text:  TextSpan(
                     text: "Bank Branch Name",
-                    style: TextStyle(
-                      fontFamily: FontFamily.hanKenMedium,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xFF7D766C),
-                    ),
+                    style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                     children: [
                       TextSpan(text: " *", style: TextStyle(color: Colors.red))
                     ],
@@ -1523,13 +1501,8 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                   controller: controller.bankBranchNameController,),
                 Gap(13),
                 Text(
-                  "Upload Aadhaar Images *",
-                  style: TextStyle(
-                    fontFamily: FontFamily.hanKenMedium,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                    color: Color(0xFF7D766C),
-                  ),
+                  "Upload Aadhaar Images (optional)",
+                  style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                 ),
                 Gap(8),
                 Row(
@@ -1643,20 +1616,6 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                       : () async{
                     disposeKeyboard(context);
                     if (_formKey.currentState!.validate()) {
-                      if (controller.aadhaarFrontImage.value == null ||
-                          controller.aadhaarBackImage.value == null) {
-
-                        Get.snackbar(
-                          "Error",
-                          "Please upload both Aadhaar front and back images",
-                          snackPosition: SnackPosition.BOTTOM,
-                          backgroundColor: Colors.red,
-                          colorText: Colors.white,
-                          margin: const EdgeInsets.all(10),
-                        );
-
-                        return;
-                      }
                       bool success;
 
                       if (isEdit) {
@@ -1695,7 +1654,7 @@ void showAddAdminDialog(BuildContext context,EmployeeController controller,{bool
                     style: TextStyle(
                       fontFamily: FontFamily.hanKenBold,
                       fontWeight: FontWeight.bold,
-                      fontSize: 15,
+                      fontSize: 14,
                     ),
                   ),
                 ),
@@ -1756,7 +1715,7 @@ void employeeViewDialog(BuildContext context,
                     style: TextStyle(
                       color: AppColors.accentBrown,
                         fontFamily: FontFamily.hanKenBold,
-                        fontSize: 18),
+                        fontSize: 16),
                   ),
                   const Spacer(),
                   InkWell(
@@ -1859,19 +1818,14 @@ Widget _infoItem({
     children: [
       Text(
         title,
-        style:  TextStyle(
-          fontFamily: FontFamily.hanKenBold,
-          fontSize: 16,
-          fontWeight: FontWeight.w500,
-          color: Color(0xFF7D766C),
-        ),
+        style:  TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
       ),
       const Gap(4),
       Text(
         value,
         style:  TextStyle(
           color: Colors.black,
-          fontSize: 15,
+          fontSize: 14,
           fontFamily: FontFamily.hanKenMedium,
         ),
       ),
@@ -1912,7 +1866,7 @@ void showDeleteDialog(BuildContext context,String name,String id,EmployeeControl
               Text(
                 'Confirm Delete',
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: 16,
                   fontFamily: FontFamily.hanKenBold,
                   fontWeight: FontWeight.bold,
                 ),
@@ -2055,7 +2009,7 @@ void showImagePickerBottomSheet(BuildContext context, bool isFront) {
                Text(
                 "Select Image",
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: 16,
                   fontFamily: FontFamily.hanKenMedium,
                   fontWeight: FontWeight.w600,
                 ),

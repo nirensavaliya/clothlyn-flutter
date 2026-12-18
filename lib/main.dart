@@ -53,6 +53,12 @@ class MyApp extends StatelessWidget {
       child: GetMaterialApp(
         title: 'Clothlyn',
         debugShowCheckedModeBanner: false,
+        // same compact text as the website on every phone, whatever the system font size is
+        builder: (context, child) {
+          final media = MediaQuery.of(context);
+          final scale = media.textScaler.scale(1).clamp(0.9, 1.0);
+          return MediaQuery(data: media.copyWith(textScaler: TextScaler.linear(scale)), child: child!);
+        },
         theme: ThemeData(
           useMaterial3: true,
           fontFamily: FontFamily.hanKenRegular,
@@ -66,6 +72,20 @@ class MyApp extends StatelessWidget {
           dialogTheme: const DialogThemeData(backgroundColor: Color(0xFFF9F6F1), surfaceTintColor: Colors.transparent),
           bottomSheetTheme: const BottomSheetThemeData(backgroundColor: Color(0xFFF9F6F1), surfaceTintColor: Colors.transparent),
           dividerColor: const Color(0xFFE8DFD4),
+          textTheme: const TextTheme(
+            bodyLarge: TextStyle(fontSize: 14),
+            bodyMedium: TextStyle(fontSize: 13),
+            bodySmall: TextStyle(fontSize: 12),
+            titleMedium: TextStyle(fontSize: 14),
+            titleLarge: TextStyle(fontSize: 16),
+            labelLarge: TextStyle(fontSize: 14),
+          ),
+          inputDecorationTheme: InputDecorationTheme(
+            isDense: true,
+            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
+            hintStyle: TextStyle(fontSize: 14, color: AppColors.hintTextColor),
+            errorStyle: const TextStyle(fontSize: 11.5),
+          ),
         ),
         getPages: AppPages.routes,
         initialRoute: AppRoutes.splashScreen,

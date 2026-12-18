@@ -60,7 +60,7 @@ class AlterScreen extends StatelessWidget {
                         child: Text(
                           'No alter found',
                           style: TextStyle(
-                            fontSize: 16,
+                            fontSize: 14,
                             fontFamily: FontFamily.hanKenMedium,
                             color: Colors.grey,
                           ),
@@ -148,7 +148,7 @@ class AlterScreen extends StatelessWidget {
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontFamily: FontFamily.hanKenBold,
-                fontSize: 18,
+                fontSize: 16,
                 color: AppColors.textColor,
               ),
             ),
@@ -187,7 +187,7 @@ class AlterScreen extends StatelessWidget {
                    style: TextStyle(
                      color: AppColors.accentBrown,
                        fontFamily: FontFamily.hanKenBold,
-                       fontSize: 18),
+                       fontSize: 16),
                  ),
                  const Spacer(),
                  InkWell(
@@ -234,7 +234,7 @@ class AlterScreen extends StatelessWidget {
                            Text(
                              "${controller.alterEdit[index].lotNo}",
                              style: TextStyle(
-                               fontSize: 16,
+                               fontSize: 14,
                                fontFamily: FontFamily.hanKenBold,
                              ),
                            )
@@ -254,7 +254,7 @@ class AlterScreen extends StatelessWidget {
                                "Lot Information",
                                style: TextStyle(
                                  fontFamily: FontFamily.hanKenBold,
-                                 fontSize: 18,
+                                 fontSize: 16,
                                ),
                              ),
                              const SizedBox(height: 12),
@@ -289,7 +289,7 @@ class AlterScreen extends StatelessWidget {
                                      "Alter Value",
                                      style: TextStyle(
                                        fontFamily: FontFamily.hanKenBold,
-                                       fontSize: 18,
+                                       fontSize: 16,
                                      ),
                                    ),
                                  ],
@@ -333,7 +333,7 @@ class AlterScreen extends StatelessWidget {
                              ),
                              child:  Text("Cancel",style: TextStyle(
                                fontFamily: FontFamily.hanKenBold,
-                               fontSize: 15,
+                               fontSize: 14,
                                color: Colors.black,
                              ),),
                            ),
@@ -378,7 +378,7 @@ class AlterScreen extends StatelessWidget {
                                        isLoading ? "Updating..." :"Update",
                                        style: TextStyle(
                                        fontFamily: FontFamily.hanKenMedium,
-                                       fontSize: 16,
+                                       fontSize: 14,
                                        color: Colors.white,
                                      ),),
                                    ),
@@ -435,12 +435,7 @@ class AlterScreen extends StatelessWidget {
         children: [
           Text(
             title,
-            style: TextStyle(
-              fontFamily: FontFamily.hanKenMedium,
-              fontSize: 16,
-              fontWeight: FontWeight.w500,
-              color: Color(0xFF7D766C),
-            ),
+            style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
           ),
           Text(
             value,
@@ -526,7 +521,7 @@ class _AlterCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontFamily: FontFamily.hanKenBold,
-                          fontSize: 16,
+                          fontSize: 14,
                           color: AppColors.textColor,
                         ),
                       ),
@@ -645,7 +640,7 @@ class _AlterCard extends StatelessWidget {
 //                         overflow: TextOverflow.ellipsis,
 //                         style: TextStyle(
 //                           fontFamily: FontFamily.hanKenBold,
-//                           fontSize: 16,
+//                           fontSize: 14,
 //                           color: AppColors.textColor,
 //                         ),
 //                       ),

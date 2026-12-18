@@ -51,7 +51,7 @@ class CompanyReportScreen extends StatelessWidget {
                               },
                               textStyle: TextStyle(
                                 fontFamily: FontFamily.hanKenMedium,
-                                fontSize: 15,
+                                fontSize: 14,
                               ),
                               menuStyle: MenuStyle(
                                 backgroundColor: MaterialStateProperty.all(Colors.white),
@@ -109,7 +109,7 @@ class CompanyReportScreen extends StatelessWidget {
                           },
                           textStyle: TextStyle(
                             fontFamily: FontFamily.jostMedium,
-                            fontSize: 15,
+                            fontSize: 14,
                             color: controller.selectedCompany.value == null
                                 ? Colors.grey
                                 : Colors.black,
@@ -186,7 +186,7 @@ class CompanyReportScreen extends StatelessWidget {
                               'No billing data available for selected company.',
                               textAlign: TextAlign.center,
                               style: TextStyle(
-                                fontSize: 16,
+                                fontSize: 14,
                                 fontFamily: FontFamily.hanKenMedium,
                                 color: Colors.grey,
                               ),
@@ -295,7 +295,7 @@ class _BillingDateCard extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontFamily: FontFamily.hanKenBold,
-                            fontSize: 16,
+                            fontSize: 14,
                             color: AppColors.textColor,
                           ),
                         ),
@@ -500,7 +500,7 @@ class _ViewBillReportDialogState extends State<ViewBillReportDialog> {
                         'Bill Report',
                         style: TextStyle(
                           fontFamily: FontFamily.hanKenBold,
-                          fontSize: 17,
+                          fontSize: 15,
                           color: AppColors.textColor,
                         ),
                       ),
@@ -643,7 +643,7 @@ class _ViewBillReportDialogState extends State<ViewBillReportDialog> {
                       '₹${widget.controller.grandTotal.value}',
                       style: TextStyle(
                         fontFamily: FontFamily.hanKenBold,
-                        fontSize: 16,
+                        fontSize: 14,
                         color: const Color(0xFF1B7A3D),
                       ),
                     ),
@@ -757,7 +757,7 @@ class _BillItemCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontFamily: FontFamily.hanKenBold,
-                    fontSize: 15,
+                    fontSize: 14,
                     color: AppColors.textColor,
                   ),
                 ),
@@ -766,7 +766,7 @@ class _BillItemCard extends StatelessWidget {
                 '₹${item.totalAmount ?? 0}',
                 style: TextStyle(
                   fontFamily: FontFamily.hanKenBold,
-                  fontSize: 15,
+                  fontSize: 14,
                   color: _netGreen,
                 ),
               ),
@@ -903,7 +903,7 @@ class _ChallanReportDialogState extends State<ChallanReportDialog> {
                         'Challan Report',
                         style: TextStyle(
                           fontFamily: FontFamily.hanKenBold,
-                          fontSize: 17,
+                          fontSize: 15,
                           color: AppColors.textColor,
                         ),
                       ),
@@ -1051,7 +1051,7 @@ class _ChallanReportDialogState extends State<ChallanReportDialog> {
                         '₹${total % 1 == 0 ? total.toStringAsFixed(0) : total.toStringAsFixed(1)}',
                         style: TextStyle(
                           fontFamily: FontFamily.hanKenBold,
-                          fontSize: 16,
+                          fontSize: 14,
                           color: const Color(0xFF1B7A3D),
                         ),
                       );
@@ -1174,7 +1174,7 @@ class _ChallanItemCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontFamily: FontFamily.hanKenBold,
-                        fontSize: 15,
+                        fontSize: 14,
                         color: AppColors.textColor,
                       ),
                     ),
@@ -1195,7 +1195,7 @@ class _ChallanItemCard extends StatelessWidget {
                 '₹${item.totalAmount ?? 0}',
                 style: TextStyle(
                   fontFamily: FontFamily.hanKenBold,
-                  fontSize: 15,
+                  fontSize: 14,
                   color: _netGreen,
                 ),
               ),

@@ -57,7 +57,7 @@ class AddProductDialog extends StatelessWidget {
               style: TextStyle(
                   fontFamily: FontFamily.jostBold,
                   color: AppColors.accentBrown,
-                  fontSize: 18),
+                  fontSize: 16),
             ),
             const Spacer(),
             InkWell(
@@ -189,7 +189,7 @@ class AddProductDialog extends StatelessWidget {
                         ),
                         child:  Text("Cancel",style: TextStyle(
                           fontFamily: FontFamily.hanKenMedium,
-                          fontSize: 15,
+                          fontSize: 14,
                           color: Colors.black,
                         ),),
                       ),
@@ -252,7 +252,7 @@ class AddProductDialog extends StatelessWidget {
                                     : (isEdit ? "Update Product" : "Add Product"),
                                 style: TextStyle(
                                   fontFamily: FontFamily.hanKenBold,
-                                  fontSize: 15,
+                                  fontSize: 14,
                                 ),
                               ),
                             ),
@@ -293,7 +293,7 @@ class AddProductDialog extends StatelessWidget {
                       //     ):
                       //     Text("Add Product",style: TextStyle(
                       //       fontFamily: FontFamily.jostMedium,
-                      //       fontSize: 16,
+                      //       fontSize: 14,
                       //       color: Colors.white,
                       //     ),),
                       //   ),
@@ -331,7 +331,7 @@ class AddProductDialog extends StatelessWidget {
           cursorColor: AppColors.accentBrown,
           style: TextStyle(
             color: Colors.black,
-            fontSize: 16,
+            fontSize: 14,
             fontFamily: FontFamily.hanKenBold,
           ),
           textInputAction: TextInputAction.next,
@@ -345,7 +345,7 @@ class AddProductDialog extends StatelessWidget {
             hintText: "dd / mm / yyyy",
             hintStyle: TextStyle(
               color: AppColors.hintTextColor,
-              fontSize: 16,
+              fontSize: 14,
               fontFamily: FontFamily.hanKenMedium,
               fontWeight: FontWeight.w400,
             ),
@@ -390,10 +390,10 @@ class AddProductDialog extends StatelessWidget {
       text: TextSpan(
         text: text,
         style:  TextStyle(
-          fontFamily: FontFamily.hanKenMedium,
-          fontSize: 16,
-          fontWeight: FontWeight.w500,
-          color: Color(0xFF7D766C),
+          fontFamily: FontFamily.hanKenSemiBold,
+          fontSize: 13,
+          fontWeight: FontWeight.w600,
+          color: AppColors.titleColor,
         ),
         children: const [
           TextSpan(text: " *", style: TextStyle(color: Colors.red)),

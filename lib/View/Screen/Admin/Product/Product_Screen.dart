@@ -148,7 +148,7 @@ void showProductStatusFilterDialog(
               'Filter by Status',
               style: TextStyle(
                 fontFamily: FontFamily.hanKenBold,
-                fontSize: 18,
+                fontSize: 16,
                 color: titleNavy,
               ),
             ),
@@ -213,7 +213,7 @@ void showProductStatusFilterDialog(
                       fontFamily: selected
                           ? FontFamily.hanKenSemiBold
                           : FontFamily.hanKenMedium,
-                      fontSize: 15,
+                      fontSize: 14,
                       color: selected ? selectedInk : AppColors.textColor,
                     ),
                   ),
@@ -302,7 +302,7 @@ class ProductListBody extends StatelessWidget {
               //   'Products',
               //   style: TextStyle(
               //     fontFamily: FontFamily.hanKenBold,
-              //     fontSize: 28,
+              //     fontSize: 24,
               //     color: _navy,
               //   ),
               // ),
@@ -334,7 +334,7 @@ class ProductListBody extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: FontFamily.hanKenMedium,
                     fontWeight: FontWeight.w500,
-                    fontSize: 15,
+                    fontSize: 14,
                     color: _navy,
                   ),
                   decoration: InputDecoration(
@@ -394,7 +394,7 @@ class ProductListBody extends StatelessWidget {
                       child: Text(
                         'No available product',
                         style: TextStyle(
-                          fontSize: 16,
+                          fontSize: 14,
                           fontFamily: FontFamily.hanKenMedium,
                           fontWeight: FontWeight.w500,
                           color: _muted,
@@ -657,7 +657,7 @@ class ProductCard extends StatelessWidget {
                           style: TextStyle(
                             fontFamily: FontFamily.hanKenBold,
                             // fontWeight: FontWeight.w700,
-                            fontSize: 16,
+                            fontSize: 14,
                             color: AppColors.textColor,
                           ),
                         ),
@@ -887,7 +887,7 @@ class ProductCard extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style:  TextStyle(
                             fontFamily: FontFamily.jostBold,
-                            fontSize: 18,
+                            fontSize: 16,
                           ),
                         ),
                       ),
@@ -923,7 +923,7 @@ class ProductCard extends StatelessWidget {
                                   "Product Information",
                                   style: TextStyle(
                                     fontFamily: FontFamily.jostBold,
-                                    fontSize: 18,
+                                    fontSize: 16,
                                   ),
                                 ),
                                 const Gap(10),
@@ -1038,7 +1038,7 @@ class ProductCard extends StatelessWidget {
                                           "User/Employee Details",
                                           style: TextStyle(
                                             fontFamily: FontFamily.jostBold,
-                                            fontSize: 18,
+                                            fontSize: 16,
                                             color: Colors.black,
                                           ),
                                         ),
@@ -1064,7 +1064,7 @@ class ProductCard extends StatelessWidget {
                                       style: TextStyle(
                                         color: Colors.black.withOpacity(0.8),
                                         fontFamily: FontFamily.hanKenMedium,
-                                        fontSize: 15,
+                                        fontSize: 14,
                                       ),
                                     )
                                   else
@@ -1134,12 +1134,7 @@ class ProductCard extends StatelessWidget {
       children: [
         Text(
           title,
-          style: TextStyle(
-            fontFamily: FontFamily.jostBold,
-            fontSize: 16,
-            fontWeight: FontWeight.w500,
-            color:  const Color(0xFF7D766C),
-          ),
+          style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
         ),
         const Gap(4),
         Text(
@@ -1148,7 +1143,7 @@ class ProductCard extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
             color:  Colors.black,
-            fontSize: 16,
+            fontSize: 14,
             fontFamily: FontFamily.hanKenMedium,
           ),
         ),
@@ -1188,7 +1183,7 @@ class ProductCard extends StatelessWidget {
                 Text(
                   'Confirm Delete',
                   style: TextStyle(
-                    fontSize: 18,
+                    fontSize: 16,
                     fontFamily: FontFamily.jostBold,
                     fontWeight: FontWeight.bold,
                   ),

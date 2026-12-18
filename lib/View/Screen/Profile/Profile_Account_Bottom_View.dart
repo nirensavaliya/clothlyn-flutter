@@ -7,10 +7,19 @@ import 'package:get/get.dart';
 import '../../../Controller/Login_Controller.dart';
 import '../../../Controller/Profile_Controller.dart';
 import '../../Common/Get_storage_data.dart';
+import '../../Utills/Global.dart';
+import '../../Widget/Custom_Appbar.dart';
 import 'Change_Password_Screen.dart';
 
 class ProfileAccountBottomView extends StatelessWidget {
-  ProfileAccountBottomView({super.key});
+  ProfileAccountBottomView({super.key, this.asScreen = false});
+
+  /// true: shown as a normal page (Profile screen); false: inside a bottom sheet.
+  final bool asScreen;
+
+  void _leave(BuildContext context) {
+    if (!asScreen) Navigator.pop(context);
+  }
 
   final LoginController loginController = Get.find<LoginController>();
 
@@ -42,12 +51,13 @@ class ProfileAccountBottomView extends StatelessWidget {
             : (userProfileController.user?.accountRole ?? 'Admin');
 
         return Container(
-          decoration: const BoxDecoration(
-            color: AppColors.bgCream,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          decoration: BoxDecoration(
+            color: asScreen ? Colors.transparent : AppColors.bgCream,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
           ),
           child: Column(
             children: [
+              if (!asScreen) ...[
               const Gap(10),
               Container(
                 width: 40,
@@ -66,7 +76,7 @@ class ProfileAccountBottomView extends StatelessWidget {
                         'Profile',
                         style: TextStyle(
                           fontFamily: FontFamily.hanKenBold,
-                          fontSize: 18,
+                          fontSize: 16,
                           color: AppColors.textColor,
                         ),
                       ),
@@ -80,6 +90,8 @@ class ProfileAccountBottomView extends StatelessWidget {
                   ],
                 ),
               ),
+              ] else
+                const Gap(14),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
                 child: Container(
@@ -118,7 +130,7 @@ class ProfileAccountBottomView extends StatelessWidget {
                               _initials(name),
                               style: TextStyle(
                                 fontFamily: FontFamily.hanKenBold,
-                                fontSize: 20,
+                                fontSize: 18,
                                 color: AppColors.floatingBtnColor,
                               ),
                             ),
@@ -128,7 +140,7 @@ class ProfileAccountBottomView extends StatelessWidget {
                             right: -2,
                             child: GestureDetector(
                               onTap: () {
-                                Get.back();
+                                _leave(context);
                                 Get.toNamed(AppRoutes.userProfileScreen);
                               },
                               child: Container(
@@ -163,7 +175,7 @@ class ProfileAccountBottomView extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 fontFamily: FontFamily.hanKenBold,
-                                fontSize: 17,
+                                fontSize: 15,
                                 color: AppColors.textColor,
                               ),
                             ),
@@ -202,7 +214,7 @@ class ProfileAccountBottomView extends StatelessWidget {
                       icon: Icons.person_outline_rounded,
                       title: 'Account',
                       onTap: () {
-                        Get.back();
+                        _leave(context);
                         Get.toNamed(AppRoutes.userProfileScreen);
                       },
                     ),
@@ -212,7 +224,7 @@ class ProfileAccountBottomView extends StatelessWidget {
                         icon: Icons.password_rounded,
                         title: 'Change password',
                         onTap: () {
-                          Navigator.pop(context);
+                          _leave(context);
                           Get.to(() => const ChangePasswordScreen());
                         },
                       ),
@@ -238,7 +250,7 @@ class ProfileAccountBottomView extends StatelessWidget {
                       title: 'Log Out',
                       isDestructive: true,
                       onTap: () {
-                        Navigator.pop(context);
+                        _leave(context);
                         showLogoutDialog(context);
                       },
                     ),
@@ -285,7 +297,7 @@ class ProfileAccountBottomView extends StatelessWidget {
                 Text(
                   'Confirm Logout',
                   style: TextStyle(
-                    fontSize: 18,
+                    fontSize: 16,
                     fontFamily: FontFamily.hanKenBold,
                     color: AppColors.textColor,
                   ),
@@ -449,7 +461,7 @@ class _MenuItem extends StatelessWidget {
                     title,
                     style: TextStyle(
                       fontFamily: FontFamily.hanKenMedium,
-                      fontSize: 15,
+                      fontSize: 14,
                       color: isDestructive ? _logoutRed : AppColors.textColor,
                     ),
                   ),
@@ -490,3 +502,25 @@ void openProfileAccountBottomSheet(BuildContext context) {
   );
 }
 
+
+
+/// The Profile page (opened from the side menu or the worker home).
+class ProfileScreen extends StatelessWidget {
+  const ProfileScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        const ColoredBox(color: AppColors.bgCream),
+        const FigmaBackgroundBlur(),
+        Scaffold(
+          backgroundColor: Colors.transparent,
+          appBar: commonAppBar(title: 'Profile'),
+          body: ProfileAccountBottomView(asScreen: true),
+        ),
+      ],
+    );
+  }
+}

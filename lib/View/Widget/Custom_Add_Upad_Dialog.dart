@@ -51,7 +51,7 @@ class _CustomAddUpadDialogState extends State<CustomAddUpadDialog> {
               style: TextStyle(
                 color: AppColors.accentBrown,
                   fontFamily: FontFamily.hanKenBold,
-                  fontSize: 18),
+                  fontSize: 16),
             ),
             const Spacer(),
             InkWell(
@@ -80,12 +80,7 @@ class _CustomAddUpadDialogState extends State<CustomAddUpadDialog> {
                           RichText(
                             text:  TextSpan(
                               text: "Select Employee",
-                              style: TextStyle(
-                                fontFamily: FontFamily.hanKenMedium,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                color: Color(0xFF7D766C),
-                              ),
+                              style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
                               children: [
                                 TextSpan(text: " *", style: TextStyle(color: Colors.red))
                               ],
@@ -102,7 +97,7 @@ class _CustomAddUpadDialogState extends State<CustomAddUpadDialog> {
                     },
                     textStyle:  TextStyle(
                       fontFamily: FontFamily.hanKenMedium,
-                      fontSize: 15,
+                      fontSize: 14,
                       color: Colors.black,
                     ),
                     menuStyle: MenuStyle(
@@ -143,7 +138,7 @@ class _CustomAddUpadDialogState extends State<CustomAddUpadDialog> {
                           textStyle: MaterialStateProperty.all(
                             TextStyle(
                               fontFamily: FontFamily.hanKenMedium,
-                              fontSize: 15,
+                              fontSize: 14,
                             ),
                           ),
                           backgroundColor: MaterialStateProperty.resolveWith(
@@ -191,7 +186,7 @@ class _CustomAddUpadDialogState extends State<CustomAddUpadDialog> {
                             ),
                             child:  Text("Cancel",style: TextStyle(
                               fontFamily: FontFamily.hanKenBold,
-                              fontSize: 15,
+                              fontSize: 14,
                               color: Colors.black,
                             ),),
                           ),
@@ -260,7 +255,7 @@ class _CustomAddUpadDialogState extends State<CustomAddUpadDialog> {
                                           ? (widget.isEdit ? "Updating..." : "Adding...")
                                           : (widget.isEdit ? "Update Upad" : "Add Upad"),                            style: TextStyle(
                                       fontFamily: FontFamily.hanKenMedium,
-                                      fontSize: 16,
+                                      fontSize: 14,
                                       color: Colors.white,
                                     ),),
                                   ),

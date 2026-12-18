@@ -125,7 +125,7 @@ class AdminSalaryPaidScreen extends StatelessWidget {
                         child: Text(
                           'No salary paid entries available',
                           style: TextStyle(
-                            fontSize: 16,
+                            fontSize: 14,
                             fontFamily: FontFamily.hanKenMedium,
                             color: Colors.grey,
                           ),
@@ -225,7 +225,7 @@ class AdminSalaryPaidScreen extends StatelessWidget {
                   'Salary Paid Details',
                   style: TextStyle(
                     fontFamily: FontFamily.hanKenBold,
-                    fontSize: 18,
+                    fontSize: 16,
                   ),
                 ),
                 const Spacer(),
@@ -294,18 +294,14 @@ class AdminSalaryPaidScreen extends StatelessWidget {
       children: [
         Text(
           title,
-          style: TextStyle(
-            fontFamily: FontFamily.hanKenSemiBold,
-            fontSize: 14,
-            color: const Color(0xFF7D766C),
-          ),
+          style: TextStyle(color: AppColors.titleColor, fontSize: 13, fontFamily: FontFamily.hanKenSemiBold),
         ),
         const Gap(4),
         Text(
           value,
           style: TextStyle(
             color: Colors.black,
-            fontSize: 16,
+            fontSize: 14,
             fontFamily: FontFamily.hanKenMedium,
           ),
         ),
@@ -344,7 +340,7 @@ class AdminSalaryPaidScreen extends StatelessWidget {
                 Text(
                   'Confirm Delete',
                   style: TextStyle(
-                    fontSize: 18,
+                    fontSize: 16,
                     fontFamily: FontFamily.hanKenBold,
                     fontWeight: FontWeight.bold,
                   ),
@@ -366,7 +362,7 @@ class AdminSalaryPaidScreen extends StatelessWidget {
                       TextSpan(
                         text: employeeName,
                         style: TextStyle(
-                          fontSize: 15,
+                          fontSize: 14,
                           fontFamily: FontFamily.hanKenBold,
                           color: Colors.black,
                         ),
@@ -535,7 +531,7 @@ class _SalaryPaidCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontFamily: FontFamily.hanKenBold,
-                          fontSize: 16,
+                          fontSize: 14,
                           color: AppColors.textColor,
                         ),
                       ),
@@ -555,7 +551,7 @@ class _SalaryPaidCard extends StatelessWidget {
                   '₹${paidAmount.toStringAsFixed(paidAmount % 1 == 0 ? 0 : 2)}',
                   style: TextStyle(
                     fontFamily: FontFamily.hanKenBold,
-                    fontSize: 16,
+                    fontSize: 14,
                     color: _netPayGreen,
                   ),
                 ),

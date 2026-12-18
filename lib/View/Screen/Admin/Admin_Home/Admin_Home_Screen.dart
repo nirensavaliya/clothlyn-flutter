@@ -4,7 +4,7 @@ import 'package:clothlyn/Controller/Add_product_Controller.dart';
 import 'package:clothlyn/Controller/Admin_Home_Controller.dart';
 import 'package:clothlyn/View/Constant/App_Colors.dart';
 import 'package:clothlyn/View/Screen/Admin/Product/Product_Screen.dart';
-import 'package:clothlyn/View/Widget/Custom_Add_Product_Dialog.dart';
+import 'package:clothlyn/View/Widget/Custom_Add_Lot_Dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
@@ -14,6 +14,7 @@ import '../../../Utills/Global.dart';
 import '../../../Widget/Custom_App_Drawer.dart';
 import '../../Scanner/Scanner_Screen.dart';
 import '../Admin_Salary_Report_Screen/Admin_Salary_Report_Screen.dart';
+import '../Dashboard/Dashboard_Screen.dart';
 
 class AdminHomeScreen extends StatelessWidget {
   AdminHomeScreen({super.key});
@@ -23,6 +24,7 @@ class AdminHomeScreen extends StatelessWidget {
 
 
   List<Widget> get screens => [
+    DashboardScreen(embedded: true),
     ProductListBody(
       controller: productController,
       decorateBackground: false,
@@ -92,11 +94,11 @@ class AdminHomeScreen extends StatelessWidget {
                                      adminHomeController.getTitle(adminHomeController.selectedBottomIndex.value),
                                    style: TextStyle(
                                        fontFamily: FontFamily.hanKenSemiBold,
-                                       fontSize: 20,
+                                       fontSize: 18,
                                        color: AppColors.titleColor,
                                    ),
                                    ),
-                              adminHomeController.selectedBottomIndex.value == 0
+                              adminHomeController.selectedBottomIndex.value == 1
                                   ? IconButton(
                                       padding: EdgeInsets.zero,
                                       constraints: const BoxConstraints(),
@@ -125,7 +127,7 @@ class AdminHomeScreen extends StatelessWidget {
             ),
             body:   screens[adminHomeController.selectedBottomIndex.value],
             floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-            floatingActionButton: adminHomeController.selectedBottomIndex.value == 0
+            floatingActionButton: adminHomeController.selectedBottomIndex.value == 1
                        ? Padding(
                 padding: const EdgeInsets.only(bottom: 5),
                 child: FloatingActionButton(
@@ -134,7 +136,7 @@ class AdminHomeScreen extends StatelessWidget {
                       context: context,
                       useSafeArea: true,
                       barrierDismissible: false,
-                      builder: (_) => AddProductDialog(isEdit: false),
+                      builder: (_) => const AddLotDialog(),
                     );
                   },
                   backgroundColor: AppColors.floatingBtnColor,
@@ -173,7 +175,7 @@ class _AdminFloatingBottomNav extends StatelessWidget {
     final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(38, 0, 38, 10 + bottomInset),
+      padding: EdgeInsets.fromLTRB(20, 0, 20, 10 + bottomInset),
       child: SizedBox(
         height: 73,
         child: Stack(
@@ -217,23 +219,30 @@ class _AdminFloatingBottomNav extends StatelessWidget {
                       children: [
                         _navItem(
                           index: 0,
-                          icon: Icons.inventory_2_outlined,
-                          label: 'Product',
+                          icon: Icons.dashboard_outlined,
+                          label: 'Home',
                           onTap: () => onTap(0),
                           currentIndex: selectedIndex,
                         ),
                         _navItem(
                           index: 1,
-                          icon: Icons.qr_code_scanner,
-                          label: 'Scan',
+                          icon: Icons.inventory_2_outlined,
+                          label: 'Product',
                           onTap: () => onTap(1),
                           currentIndex: selectedIndex,
                         ),
                         _navItem(
                           index: 2,
+                          icon: Icons.qr_code_scanner,
+                          label: 'Scan',
+                          onTap: () => onTap(2),
+                          currentIndex: selectedIndex,
+                        ),
+                        _navItem(
+                          index: 3,
                           icon: Icons.person_outline_rounded,
                           label: 'Salary',
-                          onTap: () => onTap(2),
+                          onTap: () => onTap(3),
                           currentIndex: selectedIndex,
                         ),
                       ],
@@ -371,7 +380,7 @@ class DashboardCard extends StatelessWidget {
                 : Text(
                     value,
                     style: TextStyle(
-                      fontSize: 28,
+                      fontSize: 24,
                       fontFamily: FontFamily.jostBold,
                     ),
                   ),

@@ -45,14 +45,19 @@ class AppDrawer extends StatelessWidget {
     return name.isNotEmpty ? name : 'Clothlyn';
   }
 
-  String _displayRole() {
-    final loginDataString =
-        GetStorageData.readString(GetStorageData.loginData);
-    if (loginDataString == null || loginDataString.isEmpty) return 'Admin';
+  String _titleCase(String v) {
+    final t = v.trim();
+    return t.isEmpty ? t : t[0].toUpperCase() + t.substring(1);
+  }
 
-    final jsonData = jsonDecode(loginDataString) as Map<String, dynamic>;
-    final role = jsonData['accountRole']?.toString() ?? '';
-    return role.isNotEmpty ? role : 'Admin';
+  /// "GI2001 · 9999888888": client code and the login mobile number.
+  String _subtitle() {
+    final raw = GetStorageData.readString(GetStorageData.loginData);
+    if (raw == null || raw.isEmpty) return '';
+    final j = jsonDecode(raw) as Map<String, dynamic>;
+    final code = j['clientCode']?.toString().trim() ?? '';
+    final phone = j['phoneNumber']?.toString().trim() ?? j['mobileNumber']?.toString().trim() ?? '';
+    return [code, phone].where((e) => e.isNotEmpty).join(' · ');
   }
 
   @override
@@ -81,7 +86,7 @@ class AppDrawer extends StatelessWidget {
                         _companyName(),
                         style: TextStyle(
                           color: _onDrawer,
-                          fontSize: 20,
+                          fontSize: 18,
                           fontFamily: FontFamily.hanKenBold,
                           fontWeight: FontWeight.w700,
                         ),
@@ -98,64 +103,70 @@ class AppDrawer extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.04),
-                        blurRadius: 8,
-                        offset: const Offset(0, 2),
+                child: Material(
+                  color: Colors.white.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(14),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(14),
+                    onTap: () {
+                      Get.back();
+                      Get.toNamed(AppRoutes.profileScreen);
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(12, 12, 8, 12),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: Colors.white.withValues(alpha: 0.22)),
                       ),
-                    ],
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 48,
-                        height: 48,
-                        decoration: BoxDecoration(
-                          color: _selectedBg,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Icon(
-                          Icons.person_outline_rounded,
-                          color: AppColors.textColor,
-                          size: 28,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              _displayName(),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 44,
+                            height: 44,
+                            alignment: Alignment.center,
+                            decoration: const BoxDecoration(color: _selectedBg, shape: BoxShape.circle),
+                            child: Text(
+                              _displayName().trim().isEmpty ? 'A' : _displayName().trim()[0].toUpperCase(),
                               style: TextStyle(
                                 color: AppColors.titleColor,
-                                fontSize: 16,
+                                fontSize: 18,
                                 fontFamily: FontFamily.hanKenBold,
-                                fontWeight: FontWeight.w700,
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              _displayRole(),
-                              style: TextStyle(
-                                color: AppColors.hintTextColor,
-                                fontSize: 13,
-                                fontFamily: FontFamily.hanKenRegular,
                               ),
                             ),
-                          ],
-                        ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  _titleCase(_displayName()),
+                                  style: TextStyle(
+                                    color: _onDrawer,
+                                    fontSize: 15,
+                                    fontFamily: FontFamily.hanKenBold,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  _subtitle(),
+                                  style: TextStyle(
+                                    color: _onDrawer.withValues(alpha: 0.75),
+                                    fontSize: 12.5,
+                                    fontFamily: FontFamily.hanKenRegular,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ],
+                            ),
+                          ),
+                          Icon(Icons.chevron_right_rounded, color: _onDrawer.withValues(alpha: 0.8), size: 24),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ),
@@ -169,26 +180,12 @@ class AppDrawer extends StatelessWidget {
                       icon: Icons.dashboard_outlined,
                       title: 'Dashboard',
                       onTap: () {
+                        controller.changeIndex(0);
+                        controller.changeTab(0);
                         Get.back();
-                        Get.toNamed(AppRoutes.dashboardScreen);
                       },
-                      isSelected: false,
+                      isSelected: controller.selectedIndex.value == 0 && controller.selectedBottomIndex.value == 0,
                     ),
-                    // Stock: only when the super admin turned the module on for this company
-                    Builder(builder: (_) {
-                      StockFeature.load();
-                      return Obx(() => StockFeature.enabled.value
-                          ? _drawerItem(
-                              icon: Icons.inventory_2_outlined,
-                              title: 'Stock',
-                              onTap: () {
-                                Get.back();
-                                Get.toNamed(AppRoutes.stockScreen);
-                              },
-                              isSelected: false,
-                            )
-                          : const SizedBox.shrink());
-                    }),
                     _section('PRODUCTION'),
                     _drawerItem(
                       icon: Icons.widgets_outlined,
@@ -254,6 +251,63 @@ class AppDrawer extends StatelessWidget {
                       },
                       isSelected: controller.selectedIndex.value == 8,
                     ),
+                    // Stock: only when the super admin turned the module on for this company
+                    Builder(builder: (_) {
+                      StockFeature.load();
+                      return Obx(() => StockFeature.enabled.value
+                          ? Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                _section('STOCK'),
+                                _drawerItem(
+                                  icon: Icons.warehouse_outlined,
+                                  title: 'Stock',
+                                  onTap: () {
+                                    controller.changeIndex(21);
+                                    Get.toNamed(AppRoutes.stockScreen);
+                                  },
+                                  isSelected: controller.selectedIndex.value == 21,
+                                ),
+                                _drawerItem(
+                                  icon: Icons.add_box_outlined,
+                                  title: 'Purchase / inward',
+                                  onTap: () {
+                                    controller.changeIndex(22);
+                                    Get.toNamed(AppRoutes.stockInwardScreen);
+                                  },
+                                  isSelected: controller.selectedIndex.value == 22,
+                                ),
+                                _drawerItem(
+                                  icon: Icons.content_cut_outlined,
+                                  title: 'Issue to lot',
+                                  onTap: () {
+                                    controller.changeIndex(23);
+                                    Get.toNamed(AppRoutes.stockIssueScreen);
+                                  },
+                                  isSelected: controller.selectedIndex.value == 23,
+                                ),
+                                _drawerItem(
+                                  icon: Icons.inventory_2_outlined,
+                                  title: 'Ready stock',
+                                  onTap: () {
+                                    controller.changeIndex(24);
+                                    Get.toNamed(AppRoutes.stockReadyScreen);
+                                  },
+                                  isSelected: controller.selectedIndex.value == 24,
+                                ),
+                                _drawerItem(
+                                  icon: Icons.receipt_long_outlined,
+                                  title: 'Sale bills',
+                                  onTap: () {
+                                    controller.changeIndex(25);
+                                    Get.toNamed(AppRoutes.stockSalesScreen);
+                                  },
+                                  isSelected: controller.selectedIndex.value == 25,
+                                ),
+                              ],
+                            )
+                          : const SizedBox.shrink());
+                    }),
                     _section('MANAGE'),
                     if (!isAdmin) ...[
                       _drawerItem(
@@ -384,7 +438,7 @@ class AppDrawer extends StatelessWidget {
                       title: 'Profile',
                       onTap: () {
                         Get.back();
-                        openProfileAccountBottomSheet(context);
+                        Get.toNamed(AppRoutes.profileScreen);
                       },
                       isSelected: controller.selectedIndex.value == 20,
                     ),
@@ -426,7 +480,7 @@ class AppDrawer extends StatelessWidget {
                           'Logout',
                           style: TextStyle(
                             color: _logoutRed,
-                            fontSize: 15,
+                            fontSize: 14,
                             fontFamily: FontFamily.hanKenMedium,
                             fontWeight: FontWeight.w500,
                           ),
@@ -487,7 +541,7 @@ class AppDrawer extends StatelessWidget {
                     title,
                     style: TextStyle(
                       color: itemColor,
-                      fontSize: 15,
+                      fontSize: 14,
                       fontFamily: isSelected
                           ? FontFamily.hanKenSemiBold
                           : FontFamily.hanKenRegular,
@@ -544,7 +598,7 @@ class AppDrawer extends StatelessWidget {
                 Text(
                   'Confirm Logout',
                   style: TextStyle(
-                    fontSize: 18,
+                    fontSize: 16,
                     fontFamily: FontFamily.hanKenBold,
                     fontWeight: FontWeight.bold,
                   ),
